@@ -1192,7 +1192,7 @@ export const en: Dictionary = {
     },
     education: {
       title: "Education",
-      degree: "Marketing",
+      degree: "Social Communications and Advertising",
       school: "Pontificia Universidad Católica de Chile",
       years: "2014 — 2018",
       honorsTitle: "Honors",

@@ -1210,7 +1210,7 @@ export const es: Dictionary = {
     },
     education: {
       title: "Formación",
-      degree: "Marketing",
+      degree: "Comunicación Social y Publicidad",
       school: "Pontificia Universidad Católica de Chile",
       years: "2014 — 2018",
       honorsTitle: "Distinciones",

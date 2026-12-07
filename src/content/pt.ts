@@ -1330,7 +1330,7 @@ export const pt = {
     },
     education: {
       title: "Formação",
-      degree: "Marketing",
+      degree: "Comunicação Social e Publicidade",
       school: "Pontificia Universidad Católica de Chile",
       years: "2014 — 2018",
       honorsTitle: "Distinções",
