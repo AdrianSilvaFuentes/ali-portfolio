@@ -1231,7 +1231,7 @@ export const es: Dictionary = {
     certifications: {
       title: "Certificaciones",
       courses: { one: "curso", many: "cursos" },
-      showAll: "Ver todas",
+      showAll: "Ver más",
       showLess: "Ver menos",
     },
   },

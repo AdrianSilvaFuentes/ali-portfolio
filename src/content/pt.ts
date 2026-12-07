@@ -1352,7 +1352,7 @@ export const pt = {
     certifications: {
       title: "Certificações",
       courses: { one: "curso", many: "cursos" },
-      showAll: "Ver todas",
+      showAll: "Ver mais",
       showLess: "Ver menos",
     },
   },

@@ -1213,7 +1213,7 @@ export const en: Dictionary = {
     certifications: {
       title: "Certifications",
       courses: { one: "course", many: "courses" },
-      showAll: "See all",
+      showAll: "See more",
       showLess: "See less",
     },
   },
