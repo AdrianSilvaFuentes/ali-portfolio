@@ -49,11 +49,13 @@ export function ExperienceTimeline({
             key={item.title}
             className="grid gap-3 border-t border-default py-6 md:grid-cols-3 md:gap-8"
           >
-            <div className="flex flex-col gap-1">
+            {/* Desktop: período e local na coluna da esquerda. */}
+            <div className="hidden flex-col gap-1 md:flex">
               <p className="text-body-sm">{item.period}</p>
               <p className="text-body-sm text-subtle">{item.place}</p>
             </div>
             <div className="flex flex-col gap-2 md:col-span-2">
+              {/* No celular, o logo vai para a borda direita; no desktop, fica antes do título. */}
               <div className="flex items-center gap-3">
                 {(() => {
                   const logo = companyLogos.find(([name]) => item.title.includes(name))?.[1];
@@ -62,12 +64,16 @@ export function ExperienceTimeline({
                       src={logo}
                       alt=""
                       sizes="40px"
-                      className="size-10 shrink-0 rounded-md border border-subtle"
+                      className="order-last ml-auto size-10 shrink-0 rounded-md border border-subtle md:order-none md:ml-0"
                     />
                   ) : null;
                 })()}
                 <h3 className="text-title-sm">{item.title}</h3>
               </div>
+              {/* Celular: período e local logo abaixo do título do cargo. */}
+              <p className="text-body-sm text-subtle md:hidden">
+                <span className="text-default">{item.period}</span> · {item.place}
+              </p>
               {item.text && <p className="text-body-md text-subtle">{item.text}</p>}
               {item.bullets && (
                 <ul className="flex list-disc flex-col gap-1.5 pl-5 text-body-md text-subtle">
