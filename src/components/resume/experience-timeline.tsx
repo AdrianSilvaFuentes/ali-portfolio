@@ -43,11 +43,11 @@ export function ExperienceTimeline({
       <h2 id="linha-do-tempo" className="text-title-md">
         {t.title}
       </h2>
-      <ol className="border-b border-default">
+      <ol className="border-b border-subtle">
         {t.items.map((item) => (
           <li
             key={item.title}
-            className="grid gap-3 border-t border-default py-6 md:grid-cols-3 md:gap-8"
+            className="grid gap-3 border-t border-subtle py-6 md:grid-cols-3 md:gap-8"
           >
             {/* Desktop: período e local na coluna da esquerda. */}
             <JobMeta
