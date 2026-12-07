@@ -55,7 +55,7 @@ export function ExperienceTimeline({
               <p className="text-body-sm text-subtle">{item.place}</p>
             </div>
             <div className="flex flex-col gap-2 md:col-span-2">
-              {/* No celular, o logo vai para a borda direita; no desktop, fica antes do título. */}
+              {/* O logo fica antes do título, em qualquer tela. */}
               <div className="flex items-center gap-3">
                 {(() => {
                   const logo = companyLogos.find(([name]) => item.title.includes(name))?.[1];
@@ -64,7 +64,7 @@ export function ExperienceTimeline({
                       src={logo}
                       alt=""
                       sizes="40px"
-                      className="order-last ml-auto size-10 shrink-0 rounded-md border border-subtle md:order-none md:ml-0"
+                      className="size-10 shrink-0 rounded-md border border-subtle"
                     />
                   ) : null;
                 })()}
