@@ -1,5 +1,18 @@
+import { Flag } from "@adriansilvafuentes/ui";
+import { BR, ES, US } from "country-flag-icons/react/3x2";
+import type { ReactElement, SVGProps } from "react";
 import type { Dictionary } from "@/content";
 import { Container } from "../container";
+
+/**
+ * A bandeira de cada idioma, pelo código do lang: as mesmas do seletor de idioma do cabeçalho
+ * (português, Brasil; espanhol, Espanha; inglês, EUA).
+ */
+const flags: Record<string, ReactElement<SVGProps<SVGSVGElement>>> = {
+  pt: <BR />,
+  es: <ES />,
+  en: <US />,
+};
 
 /** Formação e idiomas, lado a lado a partir do md. Cada idioma é marcado com o próprio lang. */
 export function EducationLanguages({ t }: { t: Dictionary["resume"] }) {
@@ -37,10 +50,16 @@ export function EducationLanguages({ t }: { t: Dictionary["resume"] }) {
             {t.languages.items.map((language) => (
               <li
                 key={language.name}
-                className="flex items-baseline justify-between gap-4 border-b border-subtle py-3"
+                className="flex items-center justify-between gap-4 border-b border-subtle py-3"
               >
-                <span lang={language.lang} className="text-body-md">
-                  {language.name}
+                <span className="flex items-center gap-2">
+                  {/* Decorativa: o nome do idioma já está ao lado. */}
+                  {flags[language.lang.slice(0, 2)] && (
+                    <Flag>{flags[language.lang.slice(0, 2)]}</Flag>
+                  )}
+                  <span lang={language.lang} className="text-body-md">
+                    {language.name}
+                  </span>
                 </span>
                 <span className="text-body-sm text-subtle">{language.level}</span>
               </li>
