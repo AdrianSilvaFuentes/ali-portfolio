@@ -51,7 +51,7 @@ export function ExperienceTimeline({
           >
             {/* Desktop: período e local na coluna da esquerda. */}
             <div className="hidden flex-col gap-1 md:flex">
-              <p className="text-body-md">{item.period}</p>
+              <p className="text-body-md text-subtle">{item.period}</p>
               <p className="text-body-md text-subtle">{item.place}</p>
             </div>
             <div className="flex flex-col gap-2 md:col-span-2">
@@ -72,11 +72,11 @@ export function ExperienceTimeline({
               </div>
               {/* Celular: período e local logo abaixo do título do cargo. */}
               <p className="text-body-md text-subtle md:hidden">
-                <span className="text-default">{item.period}</span> · {item.place}
+                {item.period} · {item.place}
               </p>
-              {item.text && <p className="text-body-md text-subtle">{item.text}</p>}
+              {item.text && <p className="text-body-md text-default">{item.text}</p>}
               {item.bullets && (
-                <ul className="flex list-disc flex-col gap-1.5 pl-5 text-body-md text-subtle">
+                <ul className="flex list-disc flex-col gap-1.5 pl-5 text-body-md text-default">
                   {item.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
