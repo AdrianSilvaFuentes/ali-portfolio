@@ -124,7 +124,7 @@ function CertificationList({ items, continued }: { items: Certification[]; conti
               )}
               <span className="text-label-lg">{item.title}</span>
             </span>
-            {year && <span className="shrink-0 font-mono text-body-xs text-subtle">{year}</span>}
+            {year && <span className="shrink-0 text-body-sm text-subtle">{year}</span>}
           </>
         );
         const rowClass = "flex min-h-11 items-baseline justify-between gap-4 py-3";
