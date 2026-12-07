@@ -1,8 +1,24 @@
 import { IconChevronDown } from "@tabler/icons-react";
+import Image, { type StaticImageData } from "next/image";
 import type { Dictionary } from "@/content";
 import data from "@/content/certifications.json";
 import type { Locale } from "@/i18n/config";
+import coursera from "../../../public/images/issuers/coursera.webp";
+import google from "../../../public/images/issuers/google.webp";
+import hubspot from "../../../public/images/issuers/hubspot.webp";
+import ixdf from "../../../public/images/issuers/ixdf.webp";
+import microsoft from "../../../public/images/issuers/microsoft.webp";
 import { HomeSection } from "../home/section";
+
+/** O logo de quem emitiu cada certificação, como no LinkedIn. Decorativo: o nome já está no grupo. */
+const issuerLogos: Record<string, StaticImageData> = {
+  "IxDF - Interaction Design Foundation": ixdf,
+  Microsoft: microsoft,
+  Google: google,
+  "Google España": google,
+  Coursera: coursera,
+  HubSpot: hubspot,
+};
 
 type Certification = {
   group: string;
@@ -89,9 +105,20 @@ function CertificationList({ items }: { items: Certification[] }) {
     <ul className="border-t border-default">
       {items.map((item) => {
         const year = item.issued?.slice(0, 4);
+        const logo = issuerLogos[item.issuer];
         const content = (
           <>
-            <span className="text-label-lg">{item.title}</span>
+            <span className="flex items-baseline gap-3">
+              {logo && (
+                <Image
+                  src={logo}
+                  alt=""
+                  sizes="24px"
+                  className="size-6 shrink-0 translate-y-1 rounded-md border border-subtle"
+                />
+              )}
+              <span className="text-label-lg">{item.title}</span>
+            </span>
             {year && <span className="shrink-0 font-mono text-body-xs text-subtle">{year}</span>}
           </>
         );
