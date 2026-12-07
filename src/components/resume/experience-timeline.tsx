@@ -51,8 +51,8 @@ export function ExperienceTimeline({
           >
             {/* Desktop: período e local na coluna da esquerda. */}
             <div className="hidden flex-col gap-1 md:flex">
-              <p className="text-body-sm">{item.period}</p>
-              <p className="text-body-sm text-subtle">{item.place}</p>
+              <p className="text-body-md">{item.period}</p>
+              <p className="text-body-md text-subtle">{item.place}</p>
             </div>
             <div className="flex flex-col gap-2 md:col-span-2">
               {/* O logo fica antes do título, em qualquer tela. */}
@@ -71,7 +71,7 @@ export function ExperienceTimeline({
                 <h3 className="text-title-sm">{item.title}</h3>
               </div>
               {/* Celular: período e local logo abaixo do título do cargo. */}
-              <p className="text-body-sm text-subtle md:hidden">
+              <p className="text-body-md text-subtle md:hidden">
                 <span className="text-default">{item.period}</span> · {item.place}
               </p>
               {item.text && <p className="text-body-md text-subtle">{item.text}</p>}
