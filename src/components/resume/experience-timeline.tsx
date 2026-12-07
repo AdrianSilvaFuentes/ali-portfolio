@@ -1,4 +1,4 @@
-import { IconArrowRight } from "@tabler/icons-react";
+import { IconArrowRight, IconBriefcase, IconCalendar, IconMapPin } from "@tabler/icons-react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/content";
@@ -50,10 +50,11 @@ export function ExperienceTimeline({
             className="grid gap-3 border-t border-default py-6 md:grid-cols-3 md:gap-8"
           >
             {/* Desktop: período e local na coluna da esquerda. */}
-            <div className="hidden flex-col gap-1 md:flex">
-              <p className="text-body-md text-subtle">{item.period}</p>
-              <p className="text-body-md text-subtle">{item.place}</p>
-            </div>
+            <JobMeta
+              period={item.period}
+              place={item.place}
+              className="hidden flex-col gap-1 md:flex"
+            />
             <div className="flex flex-col gap-2 md:col-span-2">
               {/* O logo fica antes do título, em qualquer tela. */}
               <div className="flex items-center gap-3">
@@ -71,9 +72,11 @@ export function ExperienceTimeline({
                 <h3 className="text-title-sm">{item.title}</h3>
               </div>
               {/* Celular: período e local logo abaixo do título do cargo. */}
-              <p className="text-body-md text-subtle md:hidden">
-                {item.period} · {item.place}
-              </p>
+              <JobMeta
+                period={item.period}
+                place={item.place}
+                className="flex flex-wrap gap-x-4 gap-y-1 md:hidden"
+              />
               {item.text && <p className="text-body-md text-default">{item.text}</p>}
               {item.bullets && (
                 <ul className="flex list-disc flex-col gap-1.5 pl-5 text-body-md text-default">
@@ -96,5 +99,37 @@ export function ExperienceTimeline({
         ))}
       </ol>
     </HomeSection>
+  );
+}
+
+/**
+ * Período, local e modo de trabalho, cada um com o seu ícone (calendário, pino e maleta).
+ * O local e o modo vêm juntos no conteúdo ("São Paulo · remoto") e são separados pelo "·".
+ * Os ícones são decorativos: o texto ao lado já diz o que é.
+ */
+function JobMeta({
+  period,
+  place,
+  className,
+}: {
+  period: string;
+  place: string;
+  className: string;
+}) {
+  const [location, mode] = place.split(" · ");
+  const items = [
+    { Icon: IconCalendar, text: period },
+    { Icon: IconMapPin, text: location },
+    ...(mode ? [{ Icon: IconBriefcase, text: mode }] : []),
+  ];
+  return (
+    <ul className={`text-body-md text-subtle ${className}`}>
+      {items.map(({ Icon, text }) => (
+        <li key={text} className="flex items-center gap-1.5">
+          <Icon aria-hidden className="size-4 shrink-0 text-icon-subtle" />
+          {text}
+        </li>
+      ))}
+    </ul>
   );
 }
