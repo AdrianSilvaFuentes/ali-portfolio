@@ -76,7 +76,7 @@ function Header({
         <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t-2 border-default pt-4 lg:grid-cols-4">
           {meta.map((entry) => (
             <div key={entry.label} className="flex flex-col gap-1">
-              <dt className="font-mono text-body-xs text-subtle">{entry.label}</dt>
+              <dt className="text-body-sm text-subtle">{entry.label}</dt>
               <dd className={entry.strong ? "text-title-sm" : "text-body-md"}>{entry.value}</dd>
             </div>
           ))}
@@ -99,7 +99,7 @@ export function SectionTitle({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <span aria-hidden className="font-mono text-body-xs text-subtle">
+      <span aria-hidden className="text-body-sm text-subtle">
         {String(number).padStart(2, "0")}
       </span>
       <h2 id={id} className="text-title-md">
@@ -140,7 +140,7 @@ function Learned({ tpl, reserved }: { tpl: Template; reserved: string }) {
               key={finding.label}
               className="flex flex-col gap-2 rounded-md border border-subtle bg-surface-raised p-4"
             >
-              <h3 className="font-mono text-body-xs text-subtle">{finding.label}</h3>
+              <h3 className="text-body-sm text-subtle">{finding.label}</h3>
               <p className="text-body-md">{finding.text}</p>
             </li>
           ))}
@@ -164,11 +164,11 @@ function Decision({ tpl }: { tpl: Template }) {
         <p className="text-body-lg">{d.text}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1 rounded-md border border-default p-4">
-            <h3 className="font-mono text-body-xs text-subtle">{d.chose.label}</h3>
+            <h3 className="text-body-sm text-subtle">{d.chose.label}</h3>
             <p className="text-body-md">{d.chose.text}</p>
           </div>
           <div className="flex flex-col gap-1 rounded-md border border-subtle p-4">
-            <h3 className="font-mono text-body-xs text-subtle">{d.discarded.label}</h3>
+            <h3 className="text-body-sm text-subtle">{d.discarded.label}</h3>
             <p className="text-body-md text-subtle">{d.discarded.text}</p>
           </div>
         </div>
@@ -219,7 +219,7 @@ function Result({ tpl }: { tpl: Template }) {
       </div>
       {/* A cor da marca é só fundo, sem borda; o texto continua na cor padrão. */}
       <aside className="flex max-w-2xl flex-col gap-1 rounded-md bg-primary-subtle p-5">
-        <h3 className="font-mono text-body-xs">{r.differentLabel}</h3>
+        <h3 className="text-body-sm">{r.differentLabel}</h3>
         <p className="text-body-md">{r.different}</p>
       </aside>
     </HomeSection>

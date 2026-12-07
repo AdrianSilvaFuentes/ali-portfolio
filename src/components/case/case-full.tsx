@@ -124,7 +124,7 @@ export function CaseFull({
               key={crossing.title}
               className="flex flex-col gap-1.5 border-t-2 border-default pt-3"
             >
-              <span aria-hidden className="font-mono text-body-xs text-subtle">
+              <span aria-hidden className="text-body-sm text-subtle">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="text-label-lg">{crossing.title}</span>
@@ -239,7 +239,7 @@ function Section({
 function Meta({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <dt className="font-mono text-body-xs text-subtle">{label}</dt>
+      <dt className="text-body-sm text-subtle">{label}</dt>
       <dd>{children}</dd>
     </div>
   );
@@ -265,9 +265,9 @@ type Card = { label: string; title: string; note?: string };
 function CardText({ card, className }: { card: Card; className?: string }) {
   return (
     <div className={`flex flex-col gap-2 ${className ?? ""}`}>
-      <h3 className="font-mono text-body-xs text-subtle">{card.label}</h3>
+      <h3 className="text-body-sm text-subtle">{card.label}</h3>
       <p className="text-body-md">{card.title}</p>
-      {card.note && <p className="font-mono text-body-xs text-subtle">{card.note}</p>}
+      {card.note && <p className="text-body-sm text-subtle">{card.note}</p>}
     </div>
   );
 }
@@ -303,7 +303,7 @@ function Flow({ flow }: { flow: CaseStudyContent["analysis"]["flow"] }) {
   if (flow.kind === "chips") {
     return (
       <figure aria-label={flow.label} className="flex flex-col gap-3">
-        <figcaption className="font-mono text-body-xs text-subtle">{flow.title}</figcaption>
+        <figcaption className="text-body-sm text-subtle">{flow.title}</figcaption>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <ol className="flex flex-wrap items-center gap-2">
             {flow.chips.map((chip, index) => (
@@ -331,8 +331,8 @@ function Flow({ flow }: { flow: CaseStudyContent["analysis"]["flow"] }) {
               <p
                 className={`flex flex-col gap-1 md:flex-1 ${index === flow.steps.length - 1 ? highlight : "rounded-sm border border-default bg-surface-raised px-4 py-3"}`}
               >
-                <span className="font-mono text-body-sm">{step.title}</span>
-                <span className="font-mono text-body-xs text-subtle">{step.note}</span>
+                <span className="text-body-sm">{step.title}</span>
+                <span className="text-body-sm text-subtle">{step.note}</span>
               </p>
             </li>
           ))}
@@ -350,7 +350,7 @@ function Flow({ flow }: { flow: CaseStudyContent["analysis"]["flow"] }) {
         {flow.inputs.map((input) => (
           <li
             key={input}
-            className="rounded-sm border border-default bg-surface-raised px-4 py-2.5 font-mono text-body-xs"
+            className="rounded-sm border border-default bg-surface-raised px-4 py-2.5 text-body-sm"
           >
             {input}
           </li>
@@ -359,7 +359,7 @@ function Flow({ flow }: { flow: CaseStudyContent["analysis"]["flow"] }) {
       {arrow}
       <p className={`flex flex-col gap-1 md:flex-1 ${highlight}`}>
         <span className="text-label-lg">{flow.decisionLabel}</span>
-        <span className="font-mono text-body-sm">{flow.decision}</span>
+        <span className="text-body-sm">{flow.decision}</span>
       </p>
     </figure>
   );
@@ -375,16 +375,14 @@ function AnalysisTable({ analysis }: { analysis: CaseStudyContent["analysis"] })
   // na coluna do meio e o texto na última.
   const dataFirst = Boolean(columns) && analysis.rows.every((row) => !row.quote);
   const cell = (index: number) =>
-    columns && (
-      <span className="font-mono text-body-xs text-subtle md:sr-only">{columns[index]}</span>
-    );
+    columns && <span className="text-body-sm text-subtle md:sr-only">{columns[index]}</span>;
 
   return (
     <div>
       {columns && (
         <div
           aria-hidden
-          className="hidden gap-6 pb-3 font-mono text-body-xs text-subtle md:grid md:grid-cols-[1fr_1fr_1.4fr]"
+          className="hidden gap-6 pb-3 text-body-sm text-subtle md:grid md:grid-cols-[1fr_1fr_1.4fr]"
         >
           {columns.map((column) => (
             <span key={column}>{column}</span>
@@ -404,11 +402,11 @@ function AnalysisTable({ analysis }: { analysis: CaseStudyContent["analysis"] })
             <div className="flex flex-col gap-1.5">
               {cell(1)}
               {dataFirst ? (
-                <p className="font-mono text-body-xs">{row.data}</p>
+                <p className="text-body-sm">{row.data}</p>
               ) : (
                 <p className="text-body-sm text-subtle">{row.text}</p>
               )}
-              {row.quote && <p className="font-mono text-body-xs">{row.data}</p>}
+              {row.quote && <p className="text-body-sm">{row.data}</p>}
             </div>
             <div className="flex flex-col gap-1">
               {cell(2)}
@@ -420,7 +418,7 @@ function AnalysisTable({ analysis }: { analysis: CaseStudyContent["analysis"] })
                   {row.source && <span className="not-italic text-subtle"> ({row.source})</span>}
                 </blockquote>
               ) : (
-                <p className="font-mono text-body-xs">{row.data}</p>
+                <p className="text-body-sm">{row.data}</p>
               )}
             </div>
           </li>
@@ -437,19 +435,19 @@ function AnalysisTable({ analysis }: { analysis: CaseStudyContent["analysis"] })
 function Chart({ chart }: { chart: NonNullable<CaseStudyContent["decision"]["chart"]> }) {
   return (
     <figure className="flex max-w-2xl flex-col gap-3">
-      <figcaption className="font-mono text-body-xs text-subtle">{chart.label}</figcaption>
+      <figcaption className="text-body-sm text-subtle">{chart.label}</figcaption>
       <ul className="flex flex-col gap-3">
         {chart.options.map((option, index) => (
           <li key={option.letter} className="flex flex-col gap-1">
             <div className="flex items-center gap-3">
-              <span className="w-5 font-mono text-body-sm font-medium">{option.letter}</span>
+              <span className="w-5 text-body-sm font-medium">{option.letter}</span>
               <div aria-hidden className="h-7 flex-1 bg-neutral-subtle">
                 <div
                   className={`h-7 border border-default ${index === 0 ? "bg-primary-subtle" : "bg-[var(--ali-color-border-default)]"}`}
                   style={{ width: `${option.value}%` }}
                 />
               </div>
-              <span className="w-11 text-right font-mono text-body-sm">{option.value}%</span>
+              <span className="w-11 text-right text-body-sm">{option.value}%</span>
             </div>
             <span className="pl-8 text-body-sm text-subtle">{option.caption}</span>
           </li>

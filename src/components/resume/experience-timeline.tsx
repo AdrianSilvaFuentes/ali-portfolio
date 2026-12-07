@@ -27,7 +27,7 @@ export function ExperienceTimeline({
             className="grid gap-3 border-t border-default py-6 md:grid-cols-3 md:gap-8"
           >
             <div className="flex flex-col gap-1">
-              <p className="font-mono text-body-xs">{item.period}</p>
+              <p className="text-body-sm">{item.period}</p>
               <p className="text-body-sm text-subtle">{item.place}</p>
             </div>
             <div className="flex flex-col gap-2 md:col-span-2">

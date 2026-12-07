@@ -39,9 +39,7 @@ export function WebBrand({ t }: { t: Dictionary["work"]["web"] }) {
                 <h3 className="text-label-lg">{item.name}</h3>
                 <p className="text-body-sm text-subtle">{item.description}</p>
               </div>
-              <p className="col-start-2 font-mono text-body-xs text-subtle md:col-start-auto">
-                {item.meta}
-              </p>
+              <p className="col-start-2 text-body-sm text-subtle md:col-start-auto">{item.meta}</p>
               {item.href ? (
                 <Button
                   size="md"

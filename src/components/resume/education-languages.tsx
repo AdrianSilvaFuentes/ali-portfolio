@@ -16,7 +16,7 @@ export function EducationLanguages({ t }: { t: Dictionary["resume"] }) {
             <p lang="es" className="text-body-md text-subtle">
               {edu.school}
             </p>
-            <p className="font-mono text-body-xs text-subtle">{edu.years}</p>
+            <p className="text-body-sm text-subtle">{edu.years}</p>
           </div>
           <div className="flex flex-col gap-2">
             <h3 className="text-label-md text-subtle">{edu.honorsTitle}</h3>
