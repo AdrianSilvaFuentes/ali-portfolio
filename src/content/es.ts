@@ -1126,7 +1126,7 @@ export const es: Dictionary = {
         {
           period: "abr 2025 — actualidad",
           place: "São Paulo · remoto",
-          title: "UX Product Designer · Nuvia",
+          title: "Senior Product Designer · Nuvia",
           bullets: [
             "Lideré la estrategia de UX y el diseño de producto de punta a punta de Nuvia, una plataforma que da a equipos de ventas B2B datos y automatización con IA.",
             "Diseñé y documenté los recorridos de los módulos principales, como Search, Campaigns, Inbound, Records y Billing.",

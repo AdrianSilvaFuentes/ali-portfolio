@@ -1246,7 +1246,7 @@ export const pt = {
         {
           period: "abr 2025 — hoje",
           place: "São Paulo · remoto",
-          title: "UX Product Designer · Nuvia",
+          title: "Senior Product Designer · Nuvia",
           bullets: [
             "Liderei a estratégia de UX e o design de produto de ponta a ponta da Nuvia, uma plataforma que dá a times de vendas B2B dados e automação com IA.",
             "Desenhei e documentei as jornadas dos módulos principais, como Search, Campaigns, Inbound, Records e Billing.",
