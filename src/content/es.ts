@@ -1126,7 +1126,7 @@ export const es: Dictionary = {
         {
           period: "abr 2025 — actualidad",
           place: "São Paulo · remoto",
-          title: "UX Product Designer · Nuvia",
+          title: "Senior Product Designer · Nuvia",
           bullets: [
             "Lideré la estrategia de UX y el diseño de producto de punta a punta de Nuvia, una plataforma que da a equipos de ventas B2B datos y automatización con IA.",
             "Diseñé y documenté los recorridos de los módulos principales, como Search, Campaigns, Inbound, Records y Billing.",
@@ -1210,7 +1210,7 @@ export const es: Dictionary = {
     },
     education: {
       title: "Formación",
-      degree: "Marketing",
+      degree: "Comunicación Social y Publicidad",
       school: "Pontificia Universidad Católica de Chile",
       years: "2014 — 2018",
       honorsTitle: "Distinciones",
@@ -1231,7 +1231,7 @@ export const es: Dictionary = {
     certifications: {
       title: "Certificaciones",
       courses: { one: "curso", many: "cursos" },
-      showAll: "Ver todas",
+      showAll: "Ver más",
       showLess: "Ver menos",
     },
   },

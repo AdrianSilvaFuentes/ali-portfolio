@@ -1246,7 +1246,7 @@ export const pt = {
         {
           period: "abr 2025 — hoje",
           place: "São Paulo · remoto",
-          title: "UX Product Designer · Nuvia",
+          title: "Senior Product Designer · Nuvia",
           bullets: [
             "Liderei a estratégia de UX e o design de produto de ponta a ponta da Nuvia, uma plataforma que dá a times de vendas B2B dados e automação com IA.",
             "Desenhei e documentei as jornadas dos módulos principais, como Search, Campaigns, Inbound, Records e Billing.",
@@ -1330,7 +1330,7 @@ export const pt = {
     },
     education: {
       title: "Formação",
-      degree: "Marketing",
+      degree: "Comunicação Social e Publicidade",
       school: "Pontificia Universidad Católica de Chile",
       years: "2014 — 2018",
       honorsTitle: "Distinções",
@@ -1352,7 +1352,7 @@ export const pt = {
     certifications: {
       title: "Certificações",
       courses: { one: "curso", many: "cursos" },
-      showAll: "Ver todas",
+      showAll: "Ver mais",
       showLess: "Ver menos",
     },
   },

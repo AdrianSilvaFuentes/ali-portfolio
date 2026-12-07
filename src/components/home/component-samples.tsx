@@ -37,7 +37,7 @@ export function ComponentSamples({ t }: { t: Samples }) {
 function Sample({ name, children }: { name: string; children: ReactNode }) {
   return (
     <li className="flex flex-col gap-3 rounded-md border border-subtle bg-surface-sunken p-4">
-      <p className="font-mono text-body-xs text-subtle">{name}</p>
+      <p className="text-body-sm text-subtle">{name}</p>
       <div className="flex min-h-20 items-end">{children}</div>
     </li>
   );
