@@ -1,7 +1,9 @@
 import { Flag } from "@adriansilvafuentes/ui";
 import { BR, ES, US } from "country-flag-icons/react/3x2";
+import Image from "next/image";
 import type { ReactElement, SVGProps } from "react";
 import type { Dictionary } from "@/content";
+import pucChile from "../../../public/images/issuers/puc-chile.svg";
 import { Container } from "../container";
 
 /**
@@ -24,12 +26,16 @@ export function EducationLanguages({ t }: { t: Dictionary["resume"] }) {
           <h2 id="formacao" className="border-b-2 border-default pb-4 text-title-md">
             {edu.title}
           </h2>
-          <div className="flex flex-col gap-1">
-            <h3 className="text-title-sm">{edu.degree}</h3>
-            <p lang="es" className="text-body-md text-subtle">
-              {edu.school}
-            </p>
-            <p className="text-body-sm text-subtle">{edu.years}</p>
+          <div className="flex items-start gap-4">
+            {/* Escudo da universidade. Decorativo: o nome está logo ao lado. */}
+            <Image src={pucChile} alt="" unoptimized className="h-14 w-auto shrink-0" />
+            <div className="flex flex-col gap-1">
+              <h3 className="text-title-sm">{edu.degree}</h3>
+              <p lang="es" className="text-body-md text-subtle">
+                {edu.school}
+              </p>
+              <p className="text-body-sm text-subtle">{edu.years}</p>
+            </div>
           </div>
           <div className="flex flex-col gap-2">
             <h3 className="text-label-md text-subtle">{edu.honorsTitle}</h3>
