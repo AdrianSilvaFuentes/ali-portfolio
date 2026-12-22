@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CaseArticle } from "@/components/case/case-article";
 import { CaseFull } from "@/components/case/case-full";
-import { getDictionary } from "@/content";
+import { getDictionary, hasCasePage } from "@/content";
 import { caseKeyFromSlug, caseKeys, cases, isLocale, locales, pages } from "@/i18n/config";
 import { caseAlternates } from "@/i18n/metadata";
 
 /**
  * As páginas de caso, dentro de Trabalho e com o endereço traduzido:
  * /pt/casos/pesquisa-armazens, /en/cases/warehouse-research. Só existem dentro de Casos;
- * qualquer outra combinação dá 404. Casos ainda sem estudo escrito (`study`) ficam ocultos
+ * qualquer outra combinação dá 404. Casos ainda sem estudo escrito (`study` ou `article`) ficam ocultos
  * e também dão 404.
  */
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
     caseKeys
-      .filter((key) => getDictionary(lang).work.cases[key].study)
+      .filter((key) => hasCasePage(getDictionary(lang).work.cases[key]))
       .map((key) => ({ lang, page: pages.work[lang], slug: cases[key][lang] })),
   );
 }
@@ -26,7 +27,7 @@ async function resolve(params: PageProps<"/[lang]/[page]/[slug]">["params"]) {
   const key = caseKeyFromSlug(lang, slug);
   if (!key) return null;
   const t = getDictionary(lang);
-  if (!t.work.cases[key].study) return null;
+  if (!hasCasePage(t.work.cases[key])) return null;
   return { lang, key, t };
 }
 
@@ -47,7 +48,8 @@ export default async function CasePage({ params }: PageProps<"/[lang]/[page]/[sl
   const found = await resolve(params);
   if (!found) notFound();
   const { lang, key, t } = found;
-  const study = t.work.cases[key].study;
-  if (!study) notFound();
-  return <CaseFull lang={lang} caseKey={key} t={t} study={study} />;
+  const { study, article } = t.work.cases[key];
+  if (study) return <CaseFull lang={lang} caseKey={key} t={t} study={study} />;
+  if (article) return <CaseArticle lang={lang} caseKey={key} t={t} article={article} />;
+  notFound();
 }

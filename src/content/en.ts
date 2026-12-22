@@ -266,6 +266,316 @@ export const en: Dictionary = {
       ],
     },
     cases: {
+      // REVISAR: tradução do caso de responsividade.
+      responsive: {
+        company: "Nuvia",
+        years: "2026",
+        role: "Senior Product Designer",
+        tags: ["Product Design", "Responsiveness", "Design System", "Mobile"],
+        title: "Responsiveness on the Nuvia platform",
+        summary:
+          "Two modules, two solutions: −56% height on Dashboards and +53% conversation area in the Conversations module.",
+        result: "−56% height on Dashboards and +53% conversation area",
+        cardImage: {
+          src: "/casos/responsividade/responsividade-card",
+          width: 1200,
+          height: 750,
+          alt: "Nuvia's Dashboards page on a phone, after the review, with the filter bar at 59 px and the indicators at 295 px",
+        },
+        article: {
+          subtitle: "Mobile layout decisions per module, measured pixel by pixel",
+          facts: [
+            { label: "Role", value: "Senior Product Designer (UX, UI and prototype)" },
+            { label: "Company", value: "Nuvia, a WhatsApp customer service and CRM platform" },
+            { label: "Period", value: "December 2026" },
+            { label: "Scope", value: "Dashboards and Conversations pages, mobile 390 × 844 px" },
+            { label: "Tools", value: "Figma, Claude, Nuvia's Design System" },
+          ],
+          cover: {
+            src: "/casos/responsividade/responsividade-capa",
+            width: 1200,
+            height: 900,
+            alt: "Nuvia's Dashboards page on a phone, after the review: filter bar at 59 px (−64%), indicators at 295 px (−54%) and the total height of filters and KPIs 56% smaller, from 822 px to 365 px",
+          },
+          sections: [
+            {
+              id: "resumo",
+              title: "Summary",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "I reviewed the mobile version of two Nuvia modules and redesigned each one with its own solution. On Dashboards, the height of filters and indicators dropped 56%. In Conversations, the conversation area grew 53%.",
+                },
+                {
+                  kind: "metrics",
+                  label: "Key numbers",
+                  items: [
+                    { value: "−56%", label: "height of filters + KPIs" },
+                    { value: "+67%", label: "indicators visible without scrolling" },
+                    { value: "+53%", label: "conversation area" },
+                    { value: "−66%", label: "height of the template card" },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "contexto",
+              title: "Context",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Nuvia centralizes companies' customer service on WhatsApp: conversations, approved templates, campaigns, funnel and indicator dashboards. Many users follow the operation on their phones, between one task and the next.",
+                },
+                {
+                  kind: "text",
+                  text: "With the pace of releases, some screens were born on desktop and kept getting squeezed into mobile. The year-end break made room to review these screens calmly, module by module.",
+                },
+                {
+                  kind: "text",
+                  text: "The review was my initiative: I went through the screens on my phone and chose to start with the two modules that hid the most information on the first screen.",
+                },
+              ],
+            },
+            {
+              id: "problema",
+              title: "Problem",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "In both modules, the main information didn't fit on the phone's first screen.",
+                },
+                {
+                  kind: "list",
+                  items: [
+                    {
+                      label: "Dashboards:",
+                      text: "the filters and indicator cards alone added up to 822 px on an 844 px screen. Users scrolled to see their own numbers, and the chart didn't even show.",
+                    },
+                    {
+                      label: "Conversations:",
+                      text: "with the messaging window expired, the template picker took up 489 px. That left 278 px for the conversation, half of it taken by the alert. The carousel showed 1 full template and the next one cut off, each with its own inner scroll.",
+                    },
+                  ],
+                },
+                {
+                  kind: "text",
+                  text: "The same rule wouldn't solve both cases: one needed density, the other needed hierarchy between conversation and action.",
+                },
+              ],
+            },
+            {
+              id: "metodo",
+              title: "Method: measure before giving an opinion",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "“It feels cramped” is subjective; “the block takes up 124% of the screen” isn't. That's why each module went through the same process.",
+                },
+                {
+                  kind: "list",
+                  ordered: true,
+                  items: [
+                    {
+                      text: "Capture before and after, pixel perfect, in the same viewport (390 × 844 px, iPhone 12 to 14; equivalent to a Pixel 5 on Android).",
+                    },
+                    {
+                      text: "Measure margins, paddings, gaps and the height of each block pixel by pixel, with a script that scans the captures.",
+                    },
+                    {
+                      text: "Compare heights and calculate the gain: what now fits above the fold and how much scrolling is no longer needed.",
+                    },
+                    {
+                      text: "Show the change in a video with the specs over the screen and rulers that count the height in real time. I built the video with Claude, in HTML, and the same file became a player for frame-by-frame review.",
+                    },
+                  ],
+                },
+                {
+                  kind: "text",
+                  text: "The measurements also show what didn't change: on Dashboards, the side margin stayed at 12 px. The gain came from reorganizing, not from squeezing the breathing room.",
+                },
+              ],
+            },
+            {
+              id: "paineis",
+              title: "Module 1: Dashboards",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "On Dashboards the problem was density: everything was important, but stacked. The solution was to compact the controls and reorganize the indicators into a grid.",
+                },
+                {
+                  kind: "video",
+                  video: {
+                    src: "/casos/responsividade/paineis-antes-depois.mp4",
+                    poster: "/casos/responsividade/paineis-poster.webp",
+                    width: 1080,
+                    height: 1350,
+                    alt: "Before and after of the mobile layout of Nuvia's “Dashboards” page: filters in a single row and indicators in a two-column grid cut the height by 56% and bring the chart onto the screen.",
+                  },
+                },
+                {
+                  kind: "table",
+                  columns: ["Block", "Before", "After", "Change"],
+                  rows: [
+                    ["Filter bar", "162 px", "59 px", "−64%"],
+                    ["Indicators (5 KPIs)", "644 px", "295 px", "−54%"],
+                    ["Gap between blocks", "16 px", "12 px", "−25%"],
+                    ["Total filters + KPIs", "822 px", "365 px", "−56%"],
+                  ],
+                },
+                { kind: "heading", text: "Decisions" },
+                {
+                  kind: "list",
+                  items: [
+                    {
+                      label: "Filters in 1 row.",
+                      text: "Default, Filters and Export PDF became icon buttons; only the date range keeps its text.",
+                    },
+                    {
+                      label: "KPIs in a 2-column grid.",
+                      text: "The cards lost the decorative icon and are now 91 px tall (previously 116 px).",
+                    },
+                    {
+                      label: "Change shown with color and direction.",
+                      text: "Drops appear in red with a down arrow; before, every change was green.",
+                    },
+                    {
+                      label: "Shortcuts in the navbar.",
+                      text: "Account (avatar) and Notifications are always at hand.",
+                    },
+                    {
+                      label: "12 px side margin kept.",
+                      text: "The change was in hierarchy, not in breathing room.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "conversas",
+              title: "Module 2: Conversations",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "In Conversations the problem was hierarchy: choosing a template took over the screen and hid the conversation that gave context to the choice. The solution was to move the picker into a bottom sheet with a vertical list.",
+                },
+                {
+                  kind: "video",
+                  video: {
+                    src: "/casos/responsividade/conversas-antes-depois.mp4",
+                    poster: "/casos/responsividade/conversas-poster.webp",
+                    width: 1080,
+                    height: 1350,
+                    alt: "Before and after of the mobile layout of Nuvia's conversation screen: the template picker moves from a carousel to a list in a bottom sheet, with 53% more room for the conversation and two full templates in view.",
+                  },
+                },
+                {
+                  kind: "table",
+                  columns: ["Block", "Before", "After", "Change"],
+                  rows: [
+                    ["Header", "77 px", "100 px", "+ global navbar"],
+                    ["Conversation area", "278 px", "424 px", "+53%"],
+                    ["Template picker", "489 px", "320 px", "−35%"],
+                    ["Template card", "287 px", "98 px", "−66%"],
+                    ["Full templates in view", "1 + 1 cut off", "2", "+1"],
+                  ],
+                },
+                { kind: "heading", text: "Decisions" },
+                {
+                  kind: "list",
+                  items: [
+                    {
+                      label: "Carousel becomes a list in a bottom sheet.",
+                      text: "No horizontal scrolling and no text box with its own scroll inside the card.",
+                    },
+                    {
+                      label: "Condensed card.",
+                      text: "Name, category tag and a 2-line preview; the eye icon opens the full text. The radio button moved to the right.",
+                    },
+                    {
+                      label: "Actions in one row.",
+                      text: "Cancel · Choose another · Send, with the main action on the right, near the thumb.",
+                    },
+                    {
+                      label: "Global navbar.",
+                      text: "The header grew 23 px to give access to the platform menu, which didn't exist on this screen before.",
+                    },
+                    {
+                      label: "Context in the header.",
+                      text: "The WhatsApp icon shows the channel; the details panel moved from the edge of the screen to an icon in the header.",
+                    },
+                    {
+                      label: "Dismissible alert.",
+                      text: "The expired window alert got a close button.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "resultados",
+              title: "Results",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "What users see without scrolling changed in both modules, measured at 390 × 844 px.",
+                },
+                {
+                  kind: "table",
+                  columns: ["Measure", "Before", "After"],
+                  rows: [
+                    ["KPIs visible without scrolling (Dashboards)", "3 of 5", "5 of 5 (+67%)"],
+                    ["Scrolling to see every KPI", "~170 px", "0 px"],
+                    ["Customer service chart above the fold", "No", "Yes"],
+                    ["Density of filters + KPIs", "1×", "2.25×"],
+                    [
+                      "Messages visible with the picker open (Conversations)",
+                      "1",
+                      "1 full + part of the previous one",
+                    ],
+                  ],
+                },
+                {
+                  kind: "text",
+                  text: "On shorter screens, like 360 × 800 px (common on Android in Brazil), the relative gain tends to be larger, because the old layout got cut off even more.",
+                },
+                {
+                  kind: "text",
+                  text: "The next step is to follow mobile usage of both modules and take the same method to the other tabs: Campaigns, Funnel and Calls.",
+                },
+              ],
+            },
+            {
+              id: "aprendizados",
+              title: "Learnings",
+              blocks: [
+                {
+                  kind: "list",
+                  ordered: true,
+                  items: [
+                    {
+                      label: "Responsiveness is decided per module.",
+                      text: "Dashboards needed density; Conversations needed hierarchy. A global rule would have fixed one and made the other worse.",
+                    },
+                    {
+                      label: "Numbers change the conversation with the team.",
+                      text: "“The block takes up 124% of the screen” ends the discussion that “it feels cramped” would start.",
+                    },
+                    {
+                      label: "Space comes from hierarchy, not from squeezing.",
+                      text: "Keeping margins and changing the organization preserves readability and the Design System's patterns.",
+                    },
+                    {
+                      label: "How you show it is part of the delivery.",
+                      text: "The video with specs and rulers communicated in 19 seconds what a document would take pages to explain.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      },
       // TODO(Adrián): confirmar duração das entrevistas e o setor do cliente citado na pergunta 4.
       support: {
         company: "Senior Sistemas",
@@ -1036,6 +1346,7 @@ export const en: Dictionary = {
         result: "Result",
       },
       image: "Image",
+      video: { play: "Play video", pause: "Pause video" },
     },
     caseTemplate: {
       back: "All cases",
