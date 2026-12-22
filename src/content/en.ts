@@ -332,6 +332,65 @@ export const en: Dictionary = {
               ],
             },
             {
+              id: "metodologia",
+              title: "Methodology",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "From the market to the final stroke: references, concept, hand sketches and digitization.",
+                },
+                {
+                  kind: "methods",
+                  cards: [
+                    {
+                      label: "Benchmark",
+                      title:
+                        "Base reference: an abstract geometric icon, not illustrative, monochrome and with a bold sans-serif wordmark",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-benchmark",
+                        width: 768,
+                        height: 360,
+                        alt: "Health brands' websites side by side on a phone",
+                      },
+                    },
+                    {
+                      label: "Conceptualization",
+                      title:
+                        "Five areas of exploration converging into the three core pillars: security, legal and assessment",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-conceitualizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Hand-drawn map of the areas of exploration, with an icon drawn for each one",
+                      },
+                    },
+                    {
+                      label: "Sketches",
+                      title:
+                        "Exploring the symbol from the letter C: the 3D shape stands for the three pillars and the blob, a “cell”",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-rascunhos",
+                        width: 768,
+                        height: 360,
+                        alt: "Pencil sketches of the symbol: open cubes shaped like a C with a dumbbell-shaped blob",
+                      },
+                    },
+                    {
+                      label: "Digitization",
+                      title:
+                        "Sketches digitized and refined: rotation, grayscale, symmetry and more precise strokes",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-digitalizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Grid of digitized variations of the symbol, in black and gray",
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+            {
               id: "conceito",
               title: "The concept: due process",
               blocks: [
@@ -369,50 +428,6 @@ export const en: Dictionary = {
                     { items: [{ title: "Due process", note: "Creative core concept" }] },
                     { items: [{ title: "Train better health professionals", note: "Mission" }] },
                   ],
-                },
-              ],
-            },
-            {
-              id: "isologo",
-              title: "Graphic style of the symbol",
-              blocks: [
-                {
-                  kind: "list",
-                  ordered: true,
-                  items: [
-                    {
-                      label: "Base reference.",
-                      text: "An abstract geometric icon, not illustrative (none of the references literally draws what the company does), monochrome and with a bold sans-serif wordmark.",
-                    },
-                    {
-                      label: "Inquiry.",
-                      text: "Exploring the symbol from the letter C. The 3D shape stands for the three pillars: security, legal and assessment. Inside it, a blob represents a “cell”, tied to the world of medicine.",
-                    },
-                    {
-                      label: "Digitization.",
-                      text: "Digitizing the sketches and refining them, with further exploration of rotation and grayscale, symmetry and more precise strokes.",
-                    },
-                  ],
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-esbocos",
-                    width: 867,
-                    height: 1155,
-                    alt: "Sheet of pencil sketches of the symbol: open cubes shaped like a C with a dumbbell-shaped blob coming out of them, and the name COGN CORE handwritten",
-                  },
-                  caption: "Inquiry: hand sketches starting from the letter C",
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-digitalizacao",
-                    width: 1340,
-                    height: 1270,
-                    alt: "Four digitization steps on a grid: the 3D C, the C with the blob, the C with separated faces and the final rotated version, in grayscale",
-                  },
-                  caption: "Digitization: from the 3D C to the rotated version",
                 },
               ],
             },

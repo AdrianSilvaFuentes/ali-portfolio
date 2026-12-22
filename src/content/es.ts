@@ -334,6 +334,65 @@ export const es: Dictionary = {
               ],
             },
             {
+              id: "metodologia",
+              title: "Metodología",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Del mercado al trazo final: referencias, concepto, bocetos a mano y digitalización.",
+                },
+                {
+                  kind: "methods",
+                  cards: [
+                    {
+                      label: "Benchmark",
+                      title:
+                        "Referencia base: ícono geométrico abstracto, no ilustrativo, monocromático y con wordmark sans-serif bold",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-benchmark",
+                        width: 768,
+                        height: 360,
+                        alt: "Sitios de marcas del área de la salud lado a lado en el celular",
+                      },
+                    },
+                    {
+                      label: "Conceptualización",
+                      title:
+                        "Cinco frentes de exploración convergiendo en los tres pilares centrales: seguridad, jurídico y evaluación",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-conceitualizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Mapa a mano de los frentes de exploración, con un ícono dibujado para cada uno",
+                      },
+                    },
+                    {
+                      label: "Bocetos",
+                      title:
+                        "Exploración del isologo a partir de la letra C: la forma 3D simula los tres pilares y el blob, una “célula”",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-rascunhos",
+                        width: 768,
+                        height: 360,
+                        alt: "Bocetos a lápiz del isologo: cubos abiertos en forma de C con un blob en forma de mancuerna",
+                      },
+                    },
+                    {
+                      label: "Digitalización",
+                      title:
+                        "Bocetos digitalizados y refinados: rotación, escala de grises, simetría y trazos más precisos",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-digitalizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Cuadrícula de variaciones digitalizadas del isologo, en negro y gris",
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+            {
               id: "conceito",
               title: "El concepto: el debido proceso",
               blocks: [
@@ -375,50 +434,6 @@ export const es: Dictionary = {
                       ],
                     },
                   ],
-                },
-              ],
-            },
-            {
-              id: "isologo",
-              title: "Estilo gráfico del isologo",
-              blocks: [
-                {
-                  kind: "list",
-                  ordered: true,
-                  items: [
-                    {
-                      label: "Referencia base.",
-                      text: "Ícono geométrico abstracto, no ilustrativo (ninguna de las referencias dibuja literalmente lo que hace la empresa), monocromático y con wordmark sans-serif bold.",
-                    },
-                    {
-                      label: "Indagación.",
-                      text: "Exploración del isologo a partir de la letra C. La forma 3D simula los tres frentes: seguridad, jurídico y evaluación. Dentro de ella, un blob simboliza una “célula”, ligada al mundo de la medicina.",
-                    },
-                    {
-                      label: "Digitalización.",
-                      text: "Digitalización de los bocetos y refinamiento, con exploración adicional de rotación y escala de grises, simetría y trazos más precisos.",
-                    },
-                  ],
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-esbocos",
-                    width: 867,
-                    height: 1155,
-                    alt: "Hoja de bocetos a lápiz del isologo: cubos abiertos en forma de C con un blob en forma de mancuerna saliendo de ellos, y el nombre COGN CORE escrito a mano",
-                  },
-                  caption: "Indagación: bocetos a mano a partir de la letra C",
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-digitalizacao",
-                    width: 1340,
-                    height: 1270,
-                    alt: "Cuatro etapas de la digitalización sobre una cuadrícula: la C en 3D, la C con el blob, la C con las caras separadas y la versión final rotada, en escala de grises",
-                  },
-                  caption: "Digitalización: de la C en 3D a la versión rotada",
                 },
               ],
             },

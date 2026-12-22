@@ -79,6 +79,8 @@ export type CaseArticleBlock =
    * Diagrama em etapas, de cima para baixo, em texto de verdade (não imagem). Cada etapa tem
    * um rótulo opcional e uma ou mais caixas; a última etapa fica em destaque.
    */
+  /** Cards com imagem em cima, como os de metodologia do case da Wiipo. */
+  | { kind: "methods"; cards: (CaseCard & { image: CaseImage })[] }
   | {
       kind: "stages";
       label: string;
@@ -497,6 +499,65 @@ export const pt = {
               ],
             },
             {
+              id: "metodologia",
+              title: "Metodologia",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Do mercado ao traço final: referências, conceito, esboços à mão e digitalização.",
+                },
+                {
+                  kind: "methods",
+                  cards: [
+                    {
+                      label: "Benchmark",
+                      title:
+                        "Referência base: ícone geométrico abstrato, não ilustrativo, monocromático e com wordmark sans-serif bold",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-benchmark",
+                        width: 768,
+                        height: 360,
+                        alt: "Sites de marcas da área da saúde lado a lado no celular",
+                      },
+                    },
+                    {
+                      label: "Conceitualização",
+                      title:
+                        "Cinco frentes de exploração convergindo nos três pilares centrais: segurança, jurídico e avaliação",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-conceitualizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Mapa à mão das frentes de exploração, com ícones desenhados para cada uma",
+                      },
+                    },
+                    {
+                      label: "Rascunhos",
+                      title:
+                        "Exploração do isologo a partir da letra C: a forma 3D simula os três pilares e o blob, uma “célula”",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-rascunhos",
+                        width: 768,
+                        height: 360,
+                        alt: "Esboços a lápis do isologo: cubos abertos em forma de C com um blob em forma de haltere",
+                      },
+                    },
+                    {
+                      label: "Digitalização",
+                      title:
+                        "Esboços digitalizados e refinados: rotação, escala de cinzas, simetria e traços mais precisos",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-digitalizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Grade de variações digitalizadas do isologo, em preto e cinza",
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+            {
               id: "conceito",
               title: "O conceito: o devido processo",
               blocks: [
@@ -536,50 +597,6 @@ export const pt = {
                       items: [{ title: "Formar melhores profissionais da saúde", note: "Missão" }],
                     },
                   ],
-                },
-              ],
-            },
-            {
-              id: "isologo",
-              title: "Estilo gráfico do isologo",
-              blocks: [
-                {
-                  kind: "list",
-                  ordered: true,
-                  items: [
-                    {
-                      label: "Referência base.",
-                      text: "Ícone geométrico abstrato, não ilustrativo (nenhuma das referências desenha literalmente o que a empresa faz), monocromático e com wordmark sans-serif bold.",
-                    },
-                    {
-                      label: "Indagação.",
-                      text: "Exploração de isologo a partir da letra C. O formato 3D simula as três frentes: segurança, jurídico e avaliação. Dentro dela, um blob simboliza uma “célula”, ligada ao mundo da medicina.",
-                    },
-                    {
-                      label: "Digitalização.",
-                      text: "Digitalização dos esboços e refinamento, com exploração adicional de rotação e escala de cinzas, simetria e traços mais precisos.",
-                    },
-                  ],
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-esbocos",
-                    width: 867,
-                    height: 1155,
-                    alt: "Folha de esboços a lápis do isologo: cubos abertos em forma de C com um blob em formato de haltere saindo de dentro, e o nome COGN CORE escrito à mão",
-                  },
-                  caption: "Indagação: esboços à mão a partir da letra C",
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-digitalizacao",
-                    width: 1340,
-                    height: 1270,
-                    alt: "Quatro etapas da digitalização sobre grid: o C em 3D, o C com o blob, o C com as faces separadas e a versão final rotacionada, em escala de cinzas",
-                  },
-                  caption: "Digitalização: do C em 3D à versão rotacionada",
                 },
               ],
             },

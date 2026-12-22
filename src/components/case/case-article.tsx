@@ -5,7 +5,7 @@ import type { CaseArticleBlock, CaseArticleContent } from "@/content/pt";
 import { type CaseKey, type Locale, pagePath } from "@/i18n/config";
 import { Container } from "../container";
 import { Eyebrow, textLinkClass } from "../home/section";
-import { CardGrid, Meta, Section, TagList } from "./case-full";
+import { CardGrid, Meta, MethodGrid, Section, TagList } from "./case-full";
 import { CaseImage } from "./case-image";
 import { NextCase } from "./case-study";
 import { CaseVideo } from "./case-video";
@@ -117,6 +117,8 @@ function Block({
       return <h3 className="text-title-sm">{block.text}</h3>;
     case "cards":
       return <CardGrid cards={block.cards} />;
+    case "methods":
+      return <MethodGrid cards={block.cards} {...imageLabels} />;
     case "stages":
       return <Stages block={block} />;
     case "list": {
