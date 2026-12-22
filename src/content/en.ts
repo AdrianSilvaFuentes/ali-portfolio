@@ -344,13 +344,31 @@ export const en: Dictionary = {
                   text: "Due process ensures that every rule, step and deadline of the process is strictly followed.",
                 },
                 {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-conceito",
-                    width: 1920,
-                    height: 1080,
-                    alt: "Concept diagram: five areas of exploration (Security, Data, Legal, Assessment and Clinical) converge into three core concepts (LGPD security, Legal process and Training), which lead to the creative concept Due process and the mission Train better health professionals",
-                  },
+                  kind: "stages",
+                  label:
+                    "Concept diagram: five areas of exploration (Security, Data, Legal, Assessment and Clinical) converge into three core concepts (LGPD security, Legal process and Training), which lead to the creative core concept Due process and the mission Train better health professionals",
+                  stages: [
+                    {
+                      label: "Initial exploration",
+                      items: [
+                        { title: "Security" },
+                        { title: "Data" },
+                        { title: "Legal" },
+                        { title: "Assessment" },
+                        { title: "Clinical" },
+                      ],
+                    },
+                    {
+                      label: "Core concepts",
+                      items: [
+                        { title: "LGPD security" },
+                        { title: "Legal process" },
+                        { title: "Training" },
+                      ],
+                    },
+                    { items: [{ title: "Due process", note: "Creative core concept" }] },
+                    { items: [{ title: "Train better health professionals", note: "Mission" }] },
+                  ],
                 },
               ],
             },

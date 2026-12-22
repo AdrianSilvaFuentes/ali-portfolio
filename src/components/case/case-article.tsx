@@ -1,4 +1,4 @@
-import { IconArrowLeft } from "@tabler/icons-react";
+import { IconArrowDown, IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 import type { Dictionary } from "@/content";
 import type { CaseArticleBlock, CaseArticleContent } from "@/content/pt";
@@ -117,6 +117,8 @@ function Block({
       return <h3 className="text-title-sm">{block.text}</h3>;
     case "cards":
       return <CardGrid cards={block.cards} />;
+    case "stages":
+      return <Stages block={block} />;
     case "list": {
       const List = block.ordered ? "ol" : "ul";
       return (
@@ -246,5 +248,40 @@ function Table({
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * Diagrama em etapas, como o do conceito no case da CognCore: cada etapa é uma linha de
+ * caixas, ligadas por setas (decorativas) de cima para baixo. A última fica em destaque,
+ * com a cor da marca só no fundo, como no fluxo do case da Wiipo.
+ */
+function Stages({ block }: { block: Extract<CaseArticleBlock, { kind: "stages" }> }) {
+  const last = block.stages.length - 1;
+  return (
+    <figure aria-label={block.label} className="max-w-3xl">
+      <ol className="flex flex-col items-center gap-3">
+        {block.stages.map((stage, index) => (
+          <li
+            key={stage.label ?? stage.items[0]?.title}
+            className="flex w-full flex-col items-center gap-3"
+          >
+            {index > 0 && <IconArrowDown aria-hidden className="size-6 text-icon-default" />}
+            {stage.label && <p className="text-label-lg">{stage.label}</p>}
+            <ul className="flex flex-wrap justify-center gap-2">
+              {stage.items.map((item) => (
+                <li
+                  key={item.title}
+                  className={`flex flex-col items-center gap-1 rounded-sm border border-default text-center ${index === last ? "bg-primary-subtle px-5 py-4" : "bg-surface-raised px-4 py-2.5"}`}
+                >
+                  <span className="text-body-sm">{item.title}</span>
+                  {item.note && <span className="text-body-sm text-subtle">{item.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }

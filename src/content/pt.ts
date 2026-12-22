@@ -74,7 +74,16 @@ export type CaseArticleBlock =
   | { kind: "video"; video: CaseVideo }
   | { kind: "image"; image: CaseImage; caption?: string }
   /** Caixinhas lado a lado (rótulo + texto), como os objetivos do case da Wiipo. */
-  | { kind: "cards"; cards: { label: string; title: string }[] };
+  | { kind: "cards"; cards: { label: string; title: string }[] }
+  /**
+   * Diagrama em etapas, de cima para baixo, em texto de verdade (não imagem). Cada etapa tem
+   * um rótulo opcional e uma ou mais caixas; a última etapa fica em destaque.
+   */
+  | {
+      kind: "stages";
+      label: string;
+      stages: { label?: string; items: { title: string; note?: string }[] }[];
+    };
 
 /**
  * O caso em formato de artigo: as seções seguem a ordem do texto original, em vez do molde
@@ -500,13 +509,33 @@ export const pt = {
                   text: "O devido processo garante que todas as regras, etapas e prazos do processo sejam rigorosamente cumpridos.",
                 },
                 {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-conceito",
-                    width: 1920,
-                    height: 1080,
-                    alt: "Diagrama do conceito: cinco frentes de exploração (Segurança, Dados, Jurídico, Avaliação e Clínico) convergem em três conceitos centrais (Segurança LGPD, Processo legal e Formação), que levam ao conceito criativo Devido processo e à missão Formar melhores profissionais da saúde",
-                  },
+                  kind: "stages",
+                  label:
+                    "Diagrama do conceito: cinco frentes de exploração (Segurança, Dados, Jurídico, Avaliação e Clínico) convergem em três conceitos centrais (Segurança LGPD, Processo legal e Formação), que levam ao conceito central criativo Devido processo e à missão Formar melhores profissionais da saúde",
+                  stages: [
+                    {
+                      label: "Exploração inicial",
+                      items: [
+                        { title: "Segurança" },
+                        { title: "Dados" },
+                        { title: "Jurídico" },
+                        { title: "Avaliação" },
+                        { title: "Clínico" },
+                      ],
+                    },
+                    {
+                      label: "Conceitos centrais",
+                      items: [
+                        { title: "Segurança LGPD" },
+                        { title: "Processo legal" },
+                        { title: "Formação" },
+                      ],
+                    },
+                    { items: [{ title: "Devido processo", note: "Conceito central criativo" }] },
+                    {
+                      items: [{ title: "Formar melhores profissionais da saúde", note: "Missão" }],
+                    },
+                  ],
                 },
               ],
             },

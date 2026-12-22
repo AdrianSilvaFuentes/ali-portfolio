@@ -346,13 +346,35 @@ export const es: Dictionary = {
                   text: "El debido proceso garantiza que todas las reglas, etapas y plazos del proceso se cumplan rigurosamente.",
                 },
                 {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-conceito",
-                    width: 1920,
-                    height: 1080,
-                    alt: "Diagrama del concepto: cinco frentes de exploración (Seguridad, Datos, Jurídico, Evaluación y Clínico) convergen en tres conceptos centrales (Seguridad LGPD, Proceso legal y Formación), que llevan al concepto creativo Debido proceso y a la misión Formar mejores profesionales de la salud",
-                  },
+                  kind: "stages",
+                  label:
+                    "Diagrama del concepto: cinco frentes de exploración (Seguridad, Datos, Jurídico, Evaluación y Clínico) convergen en tres conceptos centrales (Seguridad LGPD, Proceso legal y Formación), que llevan al concepto central creativo Debido proceso y a la misión Formar mejores profesionales de la salud",
+                  stages: [
+                    {
+                      label: "Exploración inicial",
+                      items: [
+                        { title: "Seguridad" },
+                        { title: "Datos" },
+                        { title: "Jurídico" },
+                        { title: "Evaluación" },
+                        { title: "Clínico" },
+                      ],
+                    },
+                    {
+                      label: "Conceptos centrales",
+                      items: [
+                        { title: "Seguridad LGPD" },
+                        { title: "Proceso legal" },
+                        { title: "Formación" },
+                      ],
+                    },
+                    { items: [{ title: "Debido proceso", note: "Concepto central creativo" }] },
+                    {
+                      items: [
+                        { title: "Formar mejores profesionales de la salud", note: "Misión" },
+                      ],
+                    },
+                  ],
                 },
               ],
             },
