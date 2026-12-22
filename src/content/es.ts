@@ -268,6 +268,365 @@ export const es: Dictionary = {
       ],
     },
     cases: {
+      // REVISAR: traducción del caso de responsividad.
+      responsive: {
+        company: "Nuvia",
+        years: "2026",
+        role: "Senior Product Designer",
+        tags: ["Product Design", "Responsividad", "Design System", "Mobile"],
+        title: "Responsividad en la plataforma Nuvia",
+        summary:
+          "Dos módulos, dos soluciones: −56% de altura en Paneles y +53% de área de conversación en el módulo de Conversaciones.",
+        result: "−56% de altura en Paneles y +53% de área de conversación",
+        cardImage: {
+          src: "/casos/responsividade/responsividade-card",
+          width: 1200,
+          height: 750,
+          alt: "Página Paneles de Nuvia en el móvil, después de la revisión, con la barra de filtros en 59 px y los indicadores en 295 px",
+        },
+        article: {
+          subtitle: "Decisiones de layout móvil por módulo, medidas píxel a píxel",
+          facts: [
+            { label: "Rol", value: "Senior Product Designer (UX, UI y prototipo)" },
+            {
+              label: "Empresa",
+              value: "Nuvia, plataforma de atención al cliente y CRM vía WhatsApp",
+            },
+            { label: "Período", value: "Diciembre de 2026" },
+            { label: "Alcance", value: "Páginas Paneles y Conversaciones, móvil 390 × 844 px" },
+            { label: "Herramientas", value: "Figma, Claude, Design System de Nuvia" },
+          ],
+          cover: {
+            src: "/casos/responsividade/responsividade-capa",
+            width: 1200,
+            height: 900,
+            alt: "Página Paneles de Nuvia en el móvil, después de la revisión: barra de filtros con 59 px (−64%), indicadores con 295 px (−54%) y la altura total de filtros y KPIs un 56% menor, de 822 px a 365 px",
+          },
+          sections: [
+            {
+              id: "resumo",
+              title: "Resumen",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Revisé la versión móvil de dos módulos de Nuvia y rediseñé cada uno con una solución propia. En Paneles, la altura de filtros e indicadores bajó un 56%. En Conversaciones, el área de conversación creció un 53%.",
+                },
+                {
+                  kind: "metrics",
+                  label: "Números clave",
+                  items: [
+                    { value: "−56%", label: "de altura en filtros + KPIs" },
+                    { value: "+67%", label: "de indicadores visibles sin scroll" },
+                    { value: "+53%", label: "de área de conversación" },
+                    { value: "−66%", label: "de altura en la tarjeta de plantilla" },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "contexto",
+              title: "Contexto",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Nuvia centraliza la atención al cliente de empresas por WhatsApp: conversaciones, plantillas aprobadas, campañas, embudo y paneles de indicadores. Buena parte de los usuarios sigue la operación desde el móvil, entre una tarea y otra.",
+                },
+                {
+                  kind: "text",
+                  text: "Con el ritmo de entregas, algunas pantallas nacieron en el escritorio y se fueron comprimiendo para el móvil. El receso de fin de año abrió espacio para revisar esas pantallas con calma, módulo a módulo.",
+                },
+                {
+                  kind: "text",
+                  text: "La revisión partió de mí: recorrí las pantallas en el móvil y elegí empezar por los dos módulos que más escondían información en la primera pantalla.",
+                },
+              ],
+            },
+            {
+              id: "problema",
+              title: "Problema",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "En los dos módulos, la información principal no cabía en la primera pantalla del móvil.",
+                },
+                {
+                  kind: "list",
+                  items: [
+                    {
+                      label: "Paneles:",
+                      text: "solo los filtros y las tarjetas de indicadores sumaban 822 px en una pantalla de 844 px. El usuario hacía scroll para ver sus propios números, y el gráfico ni aparecía.",
+                    },
+                    {
+                      label: "Conversaciones:",
+                      text: "con la ventana de mensajes vencida, el selector de plantillas ocupaba 489 px. Quedaban 278 px para la conversación, la mitad ocupados por la alerta. El carrusel mostraba 1 plantilla entera y la siguiente cortada, cada una con scroll interno.",
+                    },
+                  ],
+                },
+                {
+                  kind: "text",
+                  text: "La misma regla no resolvería los dos casos: uno pedía densidad, el otro pedía jerarquía entre conversación y acción.",
+                },
+              ],
+            },
+            {
+              id: "metodo",
+              title: "Método: medir antes de opinar",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "“Está apretado” es subjetivo; “el bloque ocupa el 124% de la pantalla” no lo es. Por eso cada módulo pasó por el mismo proceso.",
+                },
+                {
+                  kind: "list",
+                  ordered: true,
+                  items: [
+                    {
+                      text: "Capturar el antes y el después en pixel perfect, en el mismo viewport (390 × 844 px, iPhone 12 a 14; equivalente a un Pixel 5 en Android).",
+                    },
+                    {
+                      text: "Medir píxel a píxel los márgenes, paddings, gaps y la altura de cada bloque, con un script que recorre las capturas.",
+                    },
+                    {
+                      text: "Comparar alturas y calcular la ganancia: lo que pasó a caber en el primer pliegue y cuánto scroll dejó de ser necesario.",
+                    },
+                    {
+                      text: "Mostrar el cambio en un video con las specs sobre la pantalla y reglas que cuentan la altura en tiempo real. Monté el video con Claude, en HTML, y el mismo archivo se convirtió en un reproductor para revisar fotograma a fotograma.",
+                    },
+                  ],
+                },
+                {
+                  kind: "text",
+                  text: "Las medidas también muestran lo que no cambió: en Paneles, el margen lateral siguió en 12 px. La ganancia vino de la reorganización, no de apretar el aire.",
+                },
+              ],
+            },
+            {
+              id: "paineis",
+              title: "Módulo 1: Paneles",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "En Paneles el problema era la densidad: todo era importante, pero apilado. La solución fue compactar los controles y reorganizar los indicadores en una cuadrícula.",
+                },
+                {
+                  kind: "video",
+                  video: {
+                    src: "/casos/responsividade/paineis-antes-depois.mp4",
+                    poster: "/casos/responsividade/paineis-poster.webp",
+                    width: 1080,
+                    height: 1350,
+                    alt: "Antes y después del layout móvil de la página “Paneles” de Nuvia: filtros en una sola línea e indicadores en una cuadrícula de dos columnas reducen la altura un 56% y traen el gráfico a la pantalla.",
+                  },
+                },
+                {
+                  kind: "table",
+                  columns: ["Bloque", "Antes", "Después", "Variación"],
+                  rows: [
+                    ["Barra de filtros", "162 px", "59 px", "−64%"],
+                    ["Indicadores (5 KPIs)", "644 px", "295 px", "−54%"],
+                    ["Gap entre bloques", "16 px", "12 px", "−25%"],
+                    ["Total filtros + KPIs", "822 px", "365 px", "−56%"],
+                  ],
+                },
+                { kind: "heading", text: "Decisiones" },
+                {
+                  kind: "list",
+                  items: [
+                    {
+                      label: "Filtros en 1 línea.",
+                      text: "Predeterminado, Filtros y Exportar PDF pasaron a ser botones de ícono; solo el período sigue con texto.",
+                    },
+                    {
+                      label: "KPIs en cuadrícula de 2 columnas.",
+                      text: "Las tarjetas perdieron el ícono decorativo y quedaron con 91 px de altura (antes 116 px).",
+                    },
+                    {
+                      label: "Variación con color y dirección.",
+                      text: "Las caídas aparecen en rojo con flecha hacia abajo; antes todas las variaciones eran verdes.",
+                    },
+                    {
+                      label: "Accesos en la navbar.",
+                      text: "Cuenta (avatar) y Notificaciones quedaron siempre a mano.",
+                    },
+                    {
+                      label: "Margen lateral de 12 px mantenido.",
+                      text: "El cambio fue de jerarquía, no de aire.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "conversas",
+              title: "Módulo 2: Conversaciones",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "En Conversaciones el problema era la jerarquía: elegir la plantilla ocupaba la pantalla y escondía la conversación que daba contexto a la elección. La solución fue llevar el selector a un bottom sheet con una lista vertical.",
+                },
+                {
+                  kind: "video",
+                  video: {
+                    src: "/casos/responsividade/conversas-antes-depois.mp4",
+                    poster: "/casos/responsividade/conversas-poster.webp",
+                    width: 1080,
+                    height: 1350,
+                    alt: "Antes y después del layout móvil de la pantalla de conversaciones de Nuvia: el selector de plantillas pasa de un carrusel a una lista en bottom sheet, con un 53% más de espacio para la conversación y dos plantillas completas a la vista.",
+                  },
+                },
+                {
+                  kind: "table",
+                  columns: ["Bloque", "Antes", "Después", "Variación"],
+                  rows: [
+                    ["Header", "77 px", "100 px", "+ navbar global"],
+                    ["Área de conversación", "278 px", "424 px", "+53%"],
+                    ["Selector de plantillas", "489 px", "320 px", "−35%"],
+                    ["Tarjeta de plantilla", "287 px", "98 px", "−66%"],
+                    ["Plantillas completas a la vista", "1 + 1 cortada", "2", "+1"],
+                  ],
+                },
+                { kind: "heading", text: "Decisiones" },
+                {
+                  kind: "list",
+                  items: [
+                    {
+                      label: "El carrusel pasa a ser una lista en bottom sheet.",
+                      text: "Sin scroll horizontal ni caja de texto con scroll propio dentro de la tarjeta.",
+                    },
+                    {
+                      label: "Tarjeta resumida.",
+                      text: "Nombre, etiqueta de categoría y vista previa de 2 líneas; el ícono de ojo abre el texto completo. El radio pasó a la derecha.",
+                    },
+                    {
+                      label: "Acciones en una línea.",
+                      text: "Cancelar · Elegir otra · Enviar, con la acción principal a la derecha, cerca del pulgar.",
+                    },
+                    {
+                      label: "Navbar global.",
+                      text: "El header creció 23 px para dar acceso al menú de la plataforma, que antes no existía en esta pantalla.",
+                    },
+                    {
+                      label: "Contexto en el header.",
+                      text: "El ícono de WhatsApp muestra el canal; el panel de detalles salió del borde de la pantalla a un ícono en el header.",
+                    },
+                    {
+                      label: "Alerta descartable.",
+                      text: "La ventana vencida ganó un botón para cerrar.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "trade-offs",
+              title: "Trade-offs y puntos abiertos",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Cada ganancia de espacio tuvo un costo, y dejé registrado lo que todavía necesita ajuste.",
+                },
+                {
+                  kind: "table",
+                  stack: true,
+                  columns: ["Módulo", "Trade-off", "Próximo paso"],
+                  rows: [
+                    [
+                      "Paneles",
+                      "La etiqueta “atendimentos” queda truncada en las tarjetas que tienen badge de variación",
+                      "Badge en una línea propia o etiqueta abreviada",
+                    ],
+                    [
+                      "Paneles",
+                      "El quinto KPI queda solo en la última línea de la cuadrícula",
+                      "Tarjeta de ancho completo o un sexto indicador",
+                    ],
+                    [
+                      "Conversaciones",
+                      "El header quedó 23 px más alto",
+                      "Aceptado: es el precio del acceso al menú de la plataforma",
+                    ],
+                    [
+                      "Conversaciones",
+                      "La alerta flotante cubre parte del primer mensaje",
+                      "Empujar la conversación mientras la alerta esté abierta",
+                    ],
+                    [
+                      "Conversaciones",
+                      "El botón de ayuda cubre el borde de la segunda plantilla",
+                      "Subir u ocultar el botón con el bottom sheet abierto",
+                    ],
+                  ],
+                },
+                {
+                  kind: "text",
+                  text: "En Paneles, un carrusel de KPIs también liberaría espacio, pero escondería indicadores detrás de un gesto horizontal: el mismo problema que saqué de Conversaciones. Por eso la cuadrícula, que muestra todos los números a la vez.",
+                },
+              ],
+            },
+            {
+              id: "resultados",
+              title: "Resultados",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Lo que el usuario ve sin hacer scroll cambió en los dos módulos, medido en 390 × 844 px.",
+                },
+                {
+                  kind: "table",
+                  columns: ["Medida", "Antes", "Después"],
+                  rows: [
+                    ["KPIs visibles sin scroll (Paneles)", "3 de 5", "5 de 5 (+67%)"],
+                    ["Scroll para ver todos los KPIs", "~170 px", "0 px"],
+                    ["Gráfico de atenciones en el primer pliegue", "No", "Sí"],
+                    ["Densidad de filtros + KPIs", "1×", "2,25×"],
+                    [
+                      "Mensajes visibles con el selector abierto (Conversaciones)",
+                      "1",
+                      "1 entero + parte del anterior",
+                    ],
+                  ],
+                },
+                {
+                  kind: "text",
+                  text: "En pantallas más bajas, como 360 × 800 px (común en Android en Brasil), la ganancia relativa tiende a ser mayor, porque el layout antiguo quedaba todavía más cortado.",
+                },
+                {
+                  kind: "text",
+                  text: "El próximo paso es acompañar el uso móvil de los dos módulos y llevar el mismo método a las otras pestañas: Campañas, Embudo y Llamadas.",
+                },
+              ],
+            },
+            {
+              id: "aprendizados",
+              title: "Aprendizajes",
+              blocks: [
+                {
+                  kind: "list",
+                  ordered: true,
+                  items: [
+                    {
+                      label: "La responsividad se decide por módulo.",
+                      text: "Paneles pidió densidad; Conversaciones pidió jerarquía. Una regla global habría resuelto uno y empeorado el otro.",
+                    },
+                    {
+                      label: "Los números cambian la conversación con el equipo.",
+                      text: "“El bloque ocupa el 124% de la pantalla” cierra la discusión que “está apretado” abriría.",
+                    },
+                    {
+                      label: "El espacio viene de la jerarquía, no de apretar.",
+                      text: "Mantener los márgenes y cambiar la organización preserva la lectura y el patrón del Design System.",
+                    },
+                    {
+                      label: "La forma de mostrar es parte de la entrega.",
+                      text: "El video con specs y reglas comunicó en 19 segundos lo que un documento tardaría páginas en explicar.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      },
       // TODO(Adrián): confirmar duração das entrevistas e o setor do cliente citado na pergunta 4.
       support: {
         company: "Senior Sistemas",
@@ -1054,6 +1413,7 @@ export const es: Dictionary = {
         result: "Resultado",
       },
       image: "Imagen",
+      video: { play: "Reproducir video", pause: "Pausar video" },
     },
     caseTemplate: {
       back: "Todos los casos",

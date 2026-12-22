@@ -34,6 +34,11 @@ export type PageKey = keyof typeof pages;
  * casos no site (e do "próximo caso").
  */
 export const cases = {
+  responsive: {
+    pt: "responsividade-nuvia",
+    en: "nuvia-responsiveness",
+    es: "responsividad-nuvia",
+  },
   wiipo: {
     pt: "wiipo-registro-de-ponto",
     en: "wiipo-time-clock",

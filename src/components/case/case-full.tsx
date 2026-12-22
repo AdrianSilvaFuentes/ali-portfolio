@@ -213,7 +213,7 @@ export function CaseFull({
 }
 
 /** Uma seção numerada: número e título à esquerda, conteúdo à direita a partir do lg. */
-function Section({
+export function Section({
   id,
   number,
   title,
@@ -236,7 +236,7 @@ function Section({
   );
 }
 
-function Meta({ label, children }: { label: string; children: ReactNode }) {
+export function Meta({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
       <dt className="text-body-sm text-subtle">{label}</dt>
@@ -245,7 +245,7 @@ function Meta({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function TagList({ tags }: { tags: string[] }) {
+export function TagList({ tags }: { tags: string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {tags.map((tag) => (

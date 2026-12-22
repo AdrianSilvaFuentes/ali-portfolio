@@ -11,3 +11,8 @@ const dictionaries: Record<Locale, Dictionary> = { pt, en, es };
 export function getDictionary(lang: Locale): Dictionary {
   return dictionaries[lang];
 }
+
+/** Um caso tem página quando já tem o estudo escrito, no molde (`study`) ou em artigo (`article`). */
+export function hasCasePage(item: Dictionary["work"]["cases"][keyof Dictionary["work"]["cases"]]) {
+  return Boolean(item.study || item.article);
+}
