@@ -287,16 +287,11 @@ export const en: Dictionary = {
           facts: [
             { label: "Role", value: "Brand Designer" },
             { label: "Year", value: "2026" },
-            {
-              label: "Audience",
-              value:
-                "Residency coordinators · Ministry of Health consultants · Managers of the CNRM system",
-            },
           ],
           cover: {
             src: "/casos/cogncore/cogncore-capa",
-            width: 1920,
-            height: 1080,
+            width: 2000,
+            height: 719,
             alt: "CognCore logo in white over a gradient from aqua green to navy blue, with a grainy texture and diagonal lines",
           },
           sections: [
@@ -304,15 +299,25 @@ export const en: Dictionary = {
               id: "ponto-de-partida",
               title: "The starting point",
               blocks: [
-                { kind: "heading", text: "About the client" },
                 {
-                  kind: "text",
-                  text: "An anesthesiologist and medical residency coordinator. On the front line of medical education, he identified the gap between subjective assessment and proven competence. He founded CognCore Medical to solve that problem.",
-                },
-                { kind: "heading", text: "The brand challenge" },
-                {
-                  kind: "text",
-                  text: "CognCore already exists as a registered brand. The goal is to evolve the visual identity to reflect its mission: turning competency matrices into auditable data.",
+                  kind: "cards",
+                  cards: [
+                    {
+                      label: "About the client",
+                      title:
+                        "An anesthesiologist and medical residency coordinator. On the front line of medical education, he identified the gap between subjective assessment and proven competence. He founded CognCore Medical to solve that problem.",
+                    },
+                    {
+                      label: "The brand challenge",
+                      title:
+                        "CognCore already exists as a registered brand. The goal is to evolve the visual identity to reflect its mission: turning competency matrices into auditable data.",
+                    },
+                    {
+                      label: "Audience",
+                      title:
+                        "Residency coordinators · Ministry of Health consultants · Managers of the CNRM system",
+                    },
+                  ],
                 },
                 { kind: "heading", text: "Visual guidelines" },
                 {
@@ -322,6 +327,65 @@ export const en: Dictionary = {
                     { text: "The feel of a mobile app, not of heavy hospital software" },
                     { text: "Non high-tech: approachable, not intimidating" },
                     { text: "Tangible and modern, translating complex data clearly" },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "metodologia",
+              title: "Methodology",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "From the market to the final stroke: references, concept, hand sketches and digitization.",
+                },
+                {
+                  kind: "methods",
+                  cards: [
+                    {
+                      label: "Benchmark",
+                      title:
+                        "Base reference: an abstract geometric icon, not illustrative, monochrome and with a bold sans-serif wordmark",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-benchmark",
+                        width: 768,
+                        height: 360,
+                        alt: "Health brands' websites side by side on a phone",
+                      },
+                    },
+                    {
+                      label: "Conceptualization",
+                      title:
+                        "Five areas of exploration converging into the three core pillars: security, legal and assessment",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-conceitualizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Hand-drawn map of the areas of exploration, with an icon drawn for each one",
+                      },
+                    },
+                    {
+                      label: "Sketches",
+                      title:
+                        "Exploring the symbol from the letter C: the 3D shape stands for the three pillars and the blob, a “cell”",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-rascunhos",
+                        width: 768,
+                        height: 360,
+                        alt: "Pencil sketches of the symbol: open cubes shaped like a C with a dumbbell-shaped blob",
+                      },
+                    },
+                    {
+                      label: "Digitization",
+                      title:
+                        "Sketches digitized and refined: rotation, grayscale, symmetry and more precise strokes",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-digitalizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Grid of digitized variations of the symbol, in black and gray",
+                      },
+                    },
                   ],
                 },
               ],
@@ -339,57 +403,31 @@ export const en: Dictionary = {
                   text: "Due process ensures that every rule, step and deadline of the process is strictly followed.",
                 },
                 {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-conceito",
-                    width: 1920,
-                    height: 1080,
-                    alt: "Concept diagram: five areas of exploration (Security, Data, Legal, Assessment and Clinical) converge into three core concepts (LGPD security, Legal process and Training), which lead to the creative concept Due process and the mission Train better health professionals",
-                  },
-                },
-              ],
-            },
-            {
-              id: "isologo",
-              title: "Graphic style of the symbol",
-              blocks: [
-                {
-                  kind: "list",
-                  ordered: true,
-                  items: [
+                  kind: "stages",
+                  label:
+                    "Concept diagram: five areas of exploration (Security, Data, Legal, Assessment and Clinical) converge into three core concepts (LGPD security, Legal process and Training), which lead to the creative core concept Due process and the mission Train better health professionals",
+                  stages: [
                     {
-                      label: "Base reference.",
-                      text: "An abstract geometric icon, not illustrative (none of the references literally draws what the company does), monochrome and with a bold sans-serif wordmark.",
+                      label: "Initial exploration",
+                      items: [
+                        { title: "Security" },
+                        { title: "Data" },
+                        { title: "Legal" },
+                        { title: "Assessment" },
+                        { title: "Clinical" },
+                      ],
                     },
                     {
-                      label: "Inquiry.",
-                      text: "Exploring the symbol from the letter C. The 3D shape stands for the three pillars: security, legal and assessment. Inside it, a blob represents a “cell”, tied to the world of medicine.",
+                      label: "Core concepts",
+                      items: [
+                        { title: "LGPD security" },
+                        { title: "Legal process" },
+                        { title: "Training" },
+                      ],
                     },
-                    {
-                      label: "Digitization.",
-                      text: "Digitizing the sketches and refining them, with further exploration of rotation and grayscale, symmetry and more precise strokes.",
-                    },
+                    { items: [{ title: "Due process", note: "Creative core concept" }] },
+                    { items: [{ title: "Train better health professionals", note: "Mission" }] },
                   ],
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-esbocos",
-                    width: 867,
-                    height: 1155,
-                    alt: "Sheet of pencil sketches of the symbol: open cubes shaped like a C with a dumbbell-shaped blob coming out of them, and the name COGN CORE handwritten",
-                  },
-                  caption: "Inquiry: hand sketches starting from the letter C",
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-digitalizacao",
-                    width: 1340,
-                    height: 1270,
-                    alt: "Four digitization steps on a grid: the 3D C, the C with the blob, the C with separated faces and the final rotated version, in grayscale",
-                  },
-                  caption: "Digitization: from the 3D C to the rotated version",
                 },
               ],
             },

@@ -72,7 +72,20 @@ export type CaseArticleBlock =
   | { kind: "table"; columns: string[]; rows: string[][]; stack?: boolean }
   | { kind: "metrics"; label: string; items: { value: string; label: string }[] }
   | { kind: "video"; video: CaseVideo }
-  | { kind: "image"; image: CaseImage; caption?: string };
+  | { kind: "image"; image: CaseImage; caption?: string }
+  /** Caixinhas lado a lado (rótulo + texto), como os objetivos do case da Wiipo. */
+  | { kind: "cards"; cards: { label: string; title: string }[] }
+  /**
+   * Diagrama em etapas, de cima para baixo, em texto de verdade (não imagem). Cada etapa tem
+   * um rótulo opcional e uma ou mais caixas; a última etapa fica em destaque.
+   */
+  /** Cards com imagem em cima, como os de metodologia do case da Wiipo. */
+  | { kind: "methods"; cards: (CaseCard & { image: CaseImage })[] }
+  | {
+      kind: "stages";
+      label: string;
+      stages: { label?: string; items: { title: string; note?: string }[] }[];
+    };
 
 /**
  * O caso em formato de artigo: as seções seguem a ordem do texto original, em vez do molde
@@ -441,16 +454,11 @@ export const pt = {
           facts: [
             { label: "Papel", value: "Brand Designer" },
             { label: "Ano", value: "2026" },
-            {
-              label: "Público-alvo",
-              value:
-                "Coordenadores de residência · Consultores do Ministério da Saúde · Gestores do sistema CNRM",
-            },
           ],
           cover: {
             src: "/casos/cogncore/cogncore-capa",
-            width: 1920,
-            height: 1080,
+            width: 2000,
+            height: 719,
             alt: "Logo da CognCore em branco sobre um degradê de verde-água a azul-marinho, com textura granulada e linhas diagonais",
           },
           sections: [
@@ -458,15 +466,25 @@ export const pt = {
               id: "ponto-de-partida",
               title: "O ponto de partida",
               blocks: [
-                { kind: "heading", text: "Sobre o cliente" },
                 {
-                  kind: "text",
-                  text: "Anestesiologista e coordenador de residência médica. Na linha de frente do ensino médico, identificou a lacuna entre avaliação subjetiva e competência comprovada. Fundou a CognCore Medical para resolver esse problema.",
-                },
-                { kind: "heading", text: "O desafio da marca" },
-                {
-                  kind: "text",
-                  text: "A CognCore já existe como marca registrada. O objetivo é evoluir a identidade visual para refletir a missão: transformar matrizes de competência em dados auditáveis.",
+                  kind: "cards",
+                  cards: [
+                    {
+                      label: "Sobre o cliente",
+                      title:
+                        "Anestesiologista e coordenador de residência médica. Na linha de frente do ensino médico, identificou a lacuna entre avaliação subjetiva e competência comprovada. Fundou a CognCore Medical para resolver esse problema.",
+                    },
+                    {
+                      label: "O desafio da marca",
+                      title:
+                        "A CognCore já existe como marca registrada. O objetivo é evoluir a identidade visual para refletir a missão: transformar matrizes de competência em dados auditáveis.",
+                    },
+                    {
+                      label: "Público-alvo",
+                      title:
+                        "Coordenadores de residência · Consultores do Ministério da Saúde · Gestores do sistema CNRM",
+                    },
+                  ],
                 },
                 { kind: "heading", text: "Diretrizes visuais" },
                 {
@@ -476,6 +494,65 @@ export const pt = {
                     { text: "Sensação de app mobile, não de software hospitalar pesado" },
                     { text: "Non high-tech: acessível, não intimidador" },
                     { text: "Tangível e moderno, traduzindo dados complexos de forma clara" },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "metodologia",
+              title: "Metodologia",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Do mercado ao traço final: referências, conceito, esboços à mão e digitalização.",
+                },
+                {
+                  kind: "methods",
+                  cards: [
+                    {
+                      label: "Benchmark",
+                      title:
+                        "Referência base: ícone geométrico abstrato, não ilustrativo, monocromático e com wordmark sans-serif bold",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-benchmark",
+                        width: 768,
+                        height: 360,
+                        alt: "Sites de marcas da área da saúde lado a lado no celular",
+                      },
+                    },
+                    {
+                      label: "Conceitualização",
+                      title:
+                        "Cinco frentes de exploração convergindo nos três pilares centrais: segurança, jurídico e avaliação",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-conceitualizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Mapa à mão das frentes de exploração, com ícones desenhados para cada uma",
+                      },
+                    },
+                    {
+                      label: "Rascunhos",
+                      title:
+                        "Exploração do isologo a partir da letra C: a forma 3D simula os três pilares e o blob, uma “célula”",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-rascunhos",
+                        width: 768,
+                        height: 360,
+                        alt: "Esboços a lápis do isologo: cubos abertos em forma de C com um blob em forma de haltere",
+                      },
+                    },
+                    {
+                      label: "Digitalização",
+                      title:
+                        "Esboços digitalizados e refinados: rotação, escala de cinzas, simetria e traços mais precisos",
+                      image: {
+                        src: "/casos/cogncore/cogncore-metodo-digitalizacao",
+                        width: 768,
+                        height: 360,
+                        alt: "Grade de variações digitalizadas do isologo, em preto e cinza",
+                      },
+                    },
                   ],
                 },
               ],
@@ -493,57 +570,33 @@ export const pt = {
                   text: "O devido processo garante que todas as regras, etapas e prazos do processo sejam rigorosamente cumpridos.",
                 },
                 {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-conceito",
-                    width: 1920,
-                    height: 1080,
-                    alt: "Diagrama do conceito: cinco frentes de exploração (Segurança, Dados, Jurídico, Avaliação e Clínico) convergem em três conceitos centrais (Segurança LGPD, Processo legal e Formação), que levam ao conceito criativo Devido processo e à missão Formar melhores profissionais da saúde",
-                  },
-                },
-              ],
-            },
-            {
-              id: "isologo",
-              title: "Estilo gráfico do isologo",
-              blocks: [
-                {
-                  kind: "list",
-                  ordered: true,
-                  items: [
+                  kind: "stages",
+                  label:
+                    "Diagrama do conceito: cinco frentes de exploração (Segurança, Dados, Jurídico, Avaliação e Clínico) convergem em três conceitos centrais (Segurança LGPD, Processo legal e Formação), que levam ao conceito central criativo Devido processo e à missão Formar melhores profissionais da saúde",
+                  stages: [
                     {
-                      label: "Referência base.",
-                      text: "Ícone geométrico abstrato, não ilustrativo (nenhuma das referências desenha literalmente o que a empresa faz), monocromático e com wordmark sans-serif bold.",
+                      label: "Exploração inicial",
+                      items: [
+                        { title: "Segurança" },
+                        { title: "Dados" },
+                        { title: "Jurídico" },
+                        { title: "Avaliação" },
+                        { title: "Clínico" },
+                      ],
                     },
                     {
-                      label: "Indagação.",
-                      text: "Exploração de isologo a partir da letra C. O formato 3D simula as três frentes: segurança, jurídico e avaliação. Dentro dela, um blob simboliza uma “célula”, ligada ao mundo da medicina.",
+                      label: "Conceitos centrais",
+                      items: [
+                        { title: "Segurança LGPD" },
+                        { title: "Processo legal" },
+                        { title: "Formação" },
+                      ],
                     },
+                    { items: [{ title: "Devido processo", note: "Conceito central criativo" }] },
                     {
-                      label: "Digitalização.",
-                      text: "Digitalização dos esboços e refinamento, com exploração adicional de rotação e escala de cinzas, simetria e traços mais precisos.",
+                      items: [{ title: "Formar melhores profissionais da saúde", note: "Missão" }],
                     },
                   ],
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-esbocos",
-                    width: 867,
-                    height: 1155,
-                    alt: "Folha de esboços a lápis do isologo: cubos abertos em forma de C com um blob em formato de haltere saindo de dentro, e o nome COGN CORE escrito à mão",
-                  },
-                  caption: "Indagação: esboços à mão a partir da letra C",
-                },
-                {
-                  kind: "image",
-                  image: {
-                    src: "/casos/cogncore/cogncore-digitalizacao",
-                    width: 1340,
-                    height: 1270,
-                    alt: "Quatro etapas da digitalização sobre grid: o C em 3D, o C com o blob, o C com as faces separadas e a versão final rotacionada, em escala de cinzas",
-                  },
-                  caption: "Digitalização: do C em 3D à versão rotacionada",
                 },
               ],
             },

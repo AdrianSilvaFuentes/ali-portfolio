@@ -94,23 +94,7 @@ export function CaseFull({
 
       <Section id="metodologia" number={2} title={labels.sections.method} sunken>
         <p className="max-w-2xl text-body-lg">{study.methodology.lead}</p>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {study.methodology.cards.map((card) => (
-            <li
-              key={card.label}
-              className="flex flex-col overflow-hidden rounded-md border border-subtle bg-surface-raised"
-            >
-              <CaseImage
-                image={card.image}
-                {...img}
-                sizes="(min-width: 1024px) 394px, 100vw"
-                hideIfMissing
-                className="rounded-none"
-              />
-              <CardText card={card} className="p-5" />
-            </li>
-          ))}
-        </ul>
+        <MethodGrid cards={study.methodology.cards} {...img} hideIfMissing />
       </Section>
 
       <Section id="analise" number={3} title={labels.sections.analysis}>
@@ -272,7 +256,42 @@ function CardText({ card, className }: { card: Card; className?: string }) {
   );
 }
 
-function CardGrid({ cards }: { cards: Card[] }) {
+/** Cards de metodologia: imagem em cima, rótulo e texto embaixo. Duas colunas a partir do sm. */
+export function MethodGrid({
+  cards,
+  label,
+  reserved,
+  hideIfMissing,
+}: {
+  cards: (Card & { image: CaseStudyContent["methodology"]["cards"][number]["image"] })[];
+  label: string;
+  reserved: string;
+  /** Sem a imagem, some o espaço dela (caso de estudo) em vez de mostrar o espaço reservado. */
+  hideIfMissing?: boolean;
+}) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {cards.map((card) => (
+        <li
+          key={card.label}
+          className="flex flex-col overflow-hidden rounded-md border border-subtle bg-surface-raised"
+        >
+          <CaseImage
+            image={card.image}
+            label={label}
+            reserved={reserved}
+            sizes="(min-width: 1024px) 394px, 100vw"
+            hideIfMissing={hideIfMissing}
+            className="rounded-none"
+          />
+          <CardText card={card} className="p-5" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function CardGrid({ cards }: { cards: Card[] }) {
   // Com 4 cards, duas colunas (2 × 2); com 3, três colunas.
   return (
     <ul className={`grid gap-4 ${cards.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>

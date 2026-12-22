@@ -1,11 +1,11 @@
-import { IconArrowLeft } from "@tabler/icons-react";
+import { IconArrowDown, IconArrowLeft } from "@tabler/icons-react";
 import Link from "next/link";
 import type { Dictionary } from "@/content";
 import type { CaseArticleBlock, CaseArticleContent } from "@/content/pt";
 import { type CaseKey, type Locale, pagePath } from "@/i18n/config";
 import { Container } from "../container";
 import { Eyebrow, textLinkClass } from "../home/section";
-import { Meta, Section, TagList } from "./case-full";
+import { CardGrid, Meta, MethodGrid, Section, TagList } from "./case-full";
 import { CaseImage } from "./case-image";
 import { NextCase } from "./case-study";
 import { CaseVideo } from "./case-video";
@@ -28,6 +28,7 @@ export function CaseArticle({
 }) {
   const item = t.work.cases[caseKey];
   const labels = t.work.caseStudy;
+  const wideCover = article.cover.width / article.cover.height >= 2;
 
   return (
     <>
@@ -58,9 +59,14 @@ export function CaseArticle({
             image={article.cover}
             label={labels.image}
             reserved={t.home.reserved}
-            sizes="(min-width: 1024px) 768px, 100vw"
+            // Capa larga (como as 1168 × 420 dos outros casos) ocupa a largura toda; as mais
+            // altas ficam mais estreitas, para não tomar a tela.
+            sizes={
+              wideCover ? "(min-width: 1280px) 1168px, 100vw" : "(min-width: 1024px) 768px, 100vw"
+            }
             preload
-            className="max-w-3xl"
+            quality={90}
+            className={wideCover ? undefined : "max-w-3xl"}
           />
         </Container>
       </section>
@@ -110,6 +116,12 @@ function Block({
       return <p className="max-w-2xl text-body-lg">{block.text}</p>;
     case "heading":
       return <h3 className="text-title-sm">{block.text}</h3>;
+    case "cards":
+      return <CardGrid cards={block.cards} />;
+    case "methods":
+      return <MethodGrid cards={block.cards} {...imageLabels} />;
+    case "stages":
+      return <Stages block={block} />;
     case "list": {
       const List = block.ordered ? "ol" : "ul";
       return (
@@ -239,5 +251,40 @@ function Table({
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * Diagrama em etapas, como o do conceito no case da CognCore: cada etapa é uma linha de
+ * caixas, ligadas por setas (decorativas) de cima para baixo. A última fica em destaque,
+ * com a cor da marca só no fundo, como no fluxo do case da Wiipo.
+ */
+function Stages({ block }: { block: Extract<CaseArticleBlock, { kind: "stages" }> }) {
+  const last = block.stages.length - 1;
+  return (
+    <figure aria-label={block.label} className="max-w-3xl">
+      <ol className="flex flex-col items-center gap-3">
+        {block.stages.map((stage, index) => (
+          <li
+            key={stage.label ?? stage.items[0]?.title}
+            className="flex w-full flex-col items-center gap-3"
+          >
+            {index > 0 && <IconArrowDown aria-hidden className="size-6 text-icon-default" />}
+            {stage.label && <p className="text-label-lg">{stage.label}</p>}
+            <ul className="flex flex-wrap justify-center gap-2">
+              {stage.items.map((item) => (
+                <li
+                  key={item.title}
+                  className={`flex flex-col items-center gap-1 rounded-sm border border-default text-center ${index === last ? "bg-primary-subtle px-5 py-4" : "bg-surface-raised px-4 py-2.5"}`}
+                >
+                  <span className="text-body-sm">{item.title}</span>
+                  {item.note && <span className="text-body-sm text-subtle">{item.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
