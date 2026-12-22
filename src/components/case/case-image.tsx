@@ -26,6 +26,7 @@ export function CaseImage({
   reserved,
   sizes,
   preload,
+  quality,
   hideIfMissing,
   className,
 }: {
@@ -36,6 +37,8 @@ export function CaseImage({
   reserved: string;
   sizes: string;
   preload?: boolean;
+  /** Qualidade da recompressão (75 por padrão). 90 para capas com granulado ou degradê. */
+  quality?: 75 | 90;
   /** Sem o arquivo, não mostra nada (em vez da área reservada). */
   hideIfMissing?: boolean;
   className?: string;
@@ -61,6 +64,7 @@ export function CaseImage({
       height={image.height}
       sizes={sizes}
       preload={preload}
+      quality={quality}
       className={cn("h-auto w-full rounded-md", className)}
     />
   );

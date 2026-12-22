@@ -20,6 +20,8 @@ const oldBuiltPages = [
 ];
 
 const nextConfig: NextConfig = {
+  // 90 só para capas com granulado ou degradê, que a 75 ficam manchadas.
+  images: { qualities: [75, 90] },
   async redirects() {
     return [
       ...oldWorkSlugs.flatMap(({ lang, from, to }) => [

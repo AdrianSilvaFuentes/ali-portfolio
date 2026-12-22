@@ -292,8 +292,8 @@ export const es: Dictionary = {
           ],
           cover: {
             src: "/casos/cogncore/cogncore-capa",
-            width: 1168,
-            height: 420,
+            width: 2000,
+            height: 719,
             alt: "Logo de CognCore en blanco sobre un degradado de verde agua a azul marino, con textura granulada y líneas diagonales",
           },
           sections: [

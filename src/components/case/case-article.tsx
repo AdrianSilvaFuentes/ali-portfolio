@@ -65,6 +65,7 @@ export function CaseArticle({
               wideCover ? "(min-width: 1280px) 1168px, 100vw" : "(min-width: 1024px) 768px, 100vw"
             }
             preload
+            quality={90}
             className={wideCover ? undefined : "max-w-3xl"}
           />
         </Container>
