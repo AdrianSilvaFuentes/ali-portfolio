@@ -266,6 +266,313 @@ export const en: Dictionary = {
       ],
     },
     cases: {
+      // REVISAR: tradução do caso da CognCore.
+      cogncore: {
+        company: "CognCore Medical",
+        years: "2026",
+        role: "Brand Designer",
+        tags: ["Branding", "Visual identity", "Logo", "Brand guidelines"],
+        title: "CognCore Medical's visual identity",
+        summary:
+          "The brand evolution of an assessment platform for medical residency, from the “due process” concept to the brand guidelines.",
+        result: "Visual identity and brand guidelines",
+        cardImage: {
+          src: "/casos/cogncore/cogncore-card",
+          width: 1200,
+          height: 750,
+          alt: "CognCore logo in white over a gradient from aqua green to navy blue",
+        },
+        article: {
+          subtitle: "From the “due process” concept to the brand guidelines",
+          facts: [
+            { label: "Role", value: "Brand Designer" },
+            { label: "Year", value: "2026" },
+            {
+              label: "Audience",
+              value:
+                "Residency coordinators · Ministry of Health consultants · Managers of the CNRM system",
+            },
+          ],
+          cover: {
+            src: "/casos/cogncore/cogncore-capa",
+            width: 1920,
+            height: 1080,
+            alt: "CognCore logo in white over a gradient from aqua green to navy blue, with a grainy texture and diagonal lines",
+          },
+          sections: [
+            {
+              id: "ponto-de-partida",
+              title: "The starting point",
+              blocks: [
+                { kind: "heading", text: "About the client" },
+                {
+                  kind: "text",
+                  text: "An anesthesiologist and medical residency coordinator. On the front line of medical education, he identified the gap between subjective assessment and proven competence. He founded CognCore Medical to solve that problem.",
+                },
+                { kind: "heading", text: "The brand challenge" },
+                {
+                  kind: "text",
+                  text: "CognCore already exists as a registered brand. The goal is to evolve the visual identity to reflect its mission: turning competency matrices into auditable data.",
+                },
+                { kind: "heading", text: "Visual guidelines" },
+                {
+                  kind: "list",
+                  items: [
+                    { text: "Clean aesthetic, referencing Apple and Linear" },
+                    { text: "The feel of a mobile app, not of heavy hospital software" },
+                    { text: "Non high-tech: approachable, not intimidating" },
+                    { text: "Tangible and modern, translating complex data clearly" },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "conceito",
+              title: "The concept: due process",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "We started from five areas of exploration (clinical, security, data, legal and assessment) and converged on the three most central pillars: data security, legal and assessment. From those three came the concept that guides the whole brand.",
+                },
+                {
+                  kind: "text",
+                  text: "Due process ensures that every rule, step and deadline of the process is strictly followed.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-conceito",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Concept diagram: five areas of exploration (Security, Data, Legal, Assessment and Clinical) converge into three core concepts (LGPD security, Legal process and Training), which lead to the creative concept Due process and the mission Train better health professionals",
+                  },
+                },
+              ],
+            },
+            {
+              id: "isologo",
+              title: "Graphic style of the symbol",
+              blocks: [
+                {
+                  kind: "list",
+                  ordered: true,
+                  items: [
+                    {
+                      label: "Base reference.",
+                      text: "An abstract geometric icon, not illustrative (none of the references literally draws what the company does), monochrome and with a bold sans-serif wordmark.",
+                    },
+                    {
+                      label: "Inquiry.",
+                      text: "Exploring the symbol from the letter C. The 3D shape stands for the three pillars: security, legal and assessment. Inside it, a blob represents a “cell”, tied to the world of medicine.",
+                    },
+                    {
+                      label: "Digitization.",
+                      text: "Digitizing the sketches and refining them, with further exploration of rotation and grayscale, symmetry and more precise strokes.",
+                    },
+                  ],
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-esbocos",
+                    width: 867,
+                    height: 1155,
+                    alt: "Sheet of pencil sketches of the symbol: open cubes shaped like a C with a dumbbell-shaped blob coming out of them, and the name COGN CORE handwritten",
+                  },
+                  caption: "Inquiry: hand sketches starting from the letter C",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-digitalizacao",
+                    width: 1340,
+                    height: 1270,
+                    alt: "Four digitization steps on a grid: the 3D C, the C with the blob, the C with separated faces and the final rotated version, in grayscale",
+                  },
+                  caption: "Digitization: from the 3D C to the rotated version",
+                },
+              ],
+            },
+            {
+              id: "logo",
+              title: "Logo and variations",
+              blocks: [
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-construcao",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Logo construction in outline on a grid, with the diagonal lines that align the symbol and the two-line COGN CORE wordmark",
+                  },
+                  caption: "Logo construction",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-variacoes",
+                    width: 1920,
+                    height: 1080,
+                    alt: "The four versions of the brand in black: main logo, symbol, horizontal wordmark and stacked wordmark",
+                  },
+                  caption: "Main logo, symbol, horizontal wordmark and stacked wordmark",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-variacoes-cores",
+                    width: 1920,
+                    height: 1080,
+                    alt: "The four versions of the brand on white, black, blue and aqua green backgrounds",
+                  },
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-fundos",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Logo on backgrounds: blue, cyan and green gradients in basic and shader versions, solid blue, black monochrome and a light background",
+                  },
+                  caption: "Logo on backgrounds",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-icones-app",
+                    width: 1920,
+                    height: 1080,
+                    alt: "The symbol as an app icon in four versions: blue gradient, light aqua background, black background and white background",
+                  },
+                  caption: "The symbol as an app icon",
+                },
+              ],
+            },
+            {
+              id: "uso",
+              title: "Usage rules",
+              blocks: [
+                { kind: "heading", text: "Clear space" },
+                {
+                  kind: "text",
+                  text: "To keep the brand legible and intact, a clear space must be kept around it. No graphic element should enter that space, which is measured by the size of an element of the logo.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-arejamento",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Symbol and main logo with the clear space marked at the four corners by the logo's own blob",
+                  },
+                },
+                { kind: "heading", text: "Incorrect uses" },
+                {
+                  kind: "text",
+                  text: "Orientation, color and composition must stay as defined in the guidelines. The most common mistakes:",
+                },
+                {
+                  kind: "list",
+                  items: [
+                    { text: "Don't outline the logo" },
+                    { text: "Don't rotate the logo" },
+                    { text: "Don't change its color or opacity" },
+                    { text: "Don't change the logo's typeface" },
+                    { text: "Don't add effects" },
+                    { text: "Don't change the arrangement" },
+                    { text: "Don't combine the logos" },
+                    { text: "Don't use the symbol as a letter" },
+                    { text: "Don't place the logo without contrast" },
+                  ],
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-usos-incorretos",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Nine examples of incorrect logo use, such as outlined, rotated, recolored, with another typeface, with effects and without contrast",
+                  },
+                },
+                { kind: "heading", text: "Logo balance" },
+                {
+                  kind: "text",
+                  text: "Use the right mark for the context. Pair logotypes with logotypes and icons with icons. Make sure the marks have uniform sizes and plenty of clear space around them.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-equilibrio",
+                    width: 1920,
+                    height: 1080,
+                    alt: "The CognCore symbol next to other brands' icons and the full logo next to other logotypes, all with balanced sizes",
+                  },
+                },
+              ],
+            },
+            {
+              id: "tipografia",
+              title: "Typography",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Unbounded is the typeface for headlines, for its distinctive presence and because it is part of the CognCore logo. Onest is the family for denser text, such as descriptions, definitions, paragraphs and buttons.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-tipografia-specimen",
+                    width: 1920,
+                    height: 1080,
+                    alt: "COGN CORE wordmark in white outline on a black background, next to the alphabets of the Unbounded and Onest typefaces",
+                  },
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-tipografia",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Specimen cards of the Unbounded and Onest families in Light, Regular, Medium and Bold weights",
+                  },
+                },
+                {
+                  kind: "text",
+                  text: "For a clear hierarchy, subheadings should not exceed 60% of the main headline's height. Labels and body text follow the same height ratio.",
+                },
+              ],
+            },
+            {
+              id: "cores",
+              title: "Colors",
+              blocks: [
+                {
+                  kind: "table",
+                  columns: ["Color", "Hex"],
+                  rows: [
+                    ["Bright teal", "#27F9CF"],
+                    ["Royal Blue", "#4549FF"],
+                    ["Onyx", "#121212"],
+                    ["Pure white", "#FFFFFF"],
+                    ["Hint of green", "#E7FFDB"],
+                    ["Frosted mint", "#E0FFFD"],
+                  ],
+                },
+              ],
+            },
+            {
+              id: "iconografia",
+              title: "Iconography",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Iconography is essential in the interface. Its design and shapes should be simple and intuitive. For that, the recommendation is an open-source icon family such as Phosphor Icons or Huge Icons.",
+                },
+              ],
+            },
+          ],
+        },
+      },
       // REVISAR: tradução do caso de responsividade.
       responsive: {
         company: "Nuvia",

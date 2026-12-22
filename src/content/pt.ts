@@ -71,7 +71,8 @@ export type CaseArticleBlock =
   | { kind: "list"; ordered?: boolean; items: { label?: string; text: string }[] }
   | { kind: "table"; columns: string[]; rows: string[][]; stack?: boolean }
   | { kind: "metrics"; label: string; items: { value: string; label: string }[] }
-  | { kind: "video"; video: CaseVideo };
+  | { kind: "video"; video: CaseVideo }
+  | { kind: "image"; image: CaseImage; caption?: string };
 
 /**
  * O caso em formato de artigo: as seções seguem a ordem do texto original, em vez do molde
@@ -420,6 +421,312 @@ export const pt = {
     },
     /** Os casos de produto. A ordem e os endereços estão em src/i18n/config.ts (cases). */
     cases: {
+      cogncore: {
+        company: "CognCore Medical",
+        years: "2026",
+        role: "Brand Designer",
+        tags: ["Branding", "Identidade visual", "Logo", "Manual de marca"],
+        title: "Identidade visual da CognCore Medical",
+        summary:
+          "A evolução da marca de uma plataforma de avaliação na residência médica, do conceito “devido processo” ao manual de marca.",
+        result: "Identidade visual e manual de marca",
+        cardImage: {
+          src: "/casos/cogncore/cogncore-card",
+          width: 1200,
+          height: 750,
+          alt: "Logo da CognCore em branco sobre um degradê de verde-água a azul-marinho",
+        },
+        article: {
+          subtitle: "Do conceito “devido processo” ao manual de marca",
+          facts: [
+            { label: "Papel", value: "Brand Designer" },
+            { label: "Ano", value: "2026" },
+            {
+              label: "Público-alvo",
+              value:
+                "Coordenadores de residência · Consultores do Ministério da Saúde · Gestores do sistema CNRM",
+            },
+          ],
+          cover: {
+            src: "/casos/cogncore/cogncore-capa",
+            width: 1920,
+            height: 1080,
+            alt: "Logo da CognCore em branco sobre um degradê de verde-água a azul-marinho, com textura granulada e linhas diagonais",
+          },
+          sections: [
+            {
+              id: "ponto-de-partida",
+              title: "O ponto de partida",
+              blocks: [
+                { kind: "heading", text: "Sobre o cliente" },
+                {
+                  kind: "text",
+                  text: "Anestesiologista e coordenador de residência médica. Na linha de frente do ensino médico, identificou a lacuna entre avaliação subjetiva e competência comprovada. Fundou a CognCore Medical para resolver esse problema.",
+                },
+                { kind: "heading", text: "O desafio da marca" },
+                {
+                  kind: "text",
+                  text: "A CognCore já existe como marca registrada. O objetivo é evoluir a identidade visual para refletir a missão: transformar matrizes de competência em dados auditáveis.",
+                },
+                { kind: "heading", text: "Diretrizes visuais" },
+                {
+                  kind: "list",
+                  items: [
+                    { text: "Estética clean, com referência em Apple e Linear" },
+                    { text: "Sensação de app mobile, não de software hospitalar pesado" },
+                    { text: "Non high-tech: acessível, não intimidador" },
+                    { text: "Tangível e moderno, traduzindo dados complexos de forma clara" },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "conceito",
+              title: "O conceito: o devido processo",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Partimos de cinco frentes de exploração (clínico, segurança, dados, jurídico e avaliação) e fomos convergindo até os três pilares mais centrais: segurança de dados, jurídico e avaliação. Desses três nasceu o conceito que guia toda a marca.",
+                },
+                {
+                  kind: "text",
+                  text: "O devido processo garante que todas as regras, etapas e prazos do processo sejam rigorosamente cumpridos.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-conceito",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Diagrama do conceito: cinco frentes de exploração (Segurança, Dados, Jurídico, Avaliação e Clínico) convergem em três conceitos centrais (Segurança LGPD, Processo legal e Formação), que levam ao conceito criativo Devido processo e à missão Formar melhores profissionais da saúde",
+                  },
+                },
+              ],
+            },
+            {
+              id: "isologo",
+              title: "Estilo gráfico do isologo",
+              blocks: [
+                {
+                  kind: "list",
+                  ordered: true,
+                  items: [
+                    {
+                      label: "Referência base.",
+                      text: "Ícone geométrico abstrato, não ilustrativo (nenhuma das referências desenha literalmente o que a empresa faz), monocromático e com wordmark sans-serif bold.",
+                    },
+                    {
+                      label: "Indagação.",
+                      text: "Exploração de isologo a partir da letra C. O formato 3D simula as três frentes: segurança, jurídico e avaliação. Dentro dela, um blob simboliza uma “célula”, ligada ao mundo da medicina.",
+                    },
+                    {
+                      label: "Digitalização.",
+                      text: "Digitalização dos esboços e refinamento, com exploração adicional de rotação e escala de cinzas, simetria e traços mais precisos.",
+                    },
+                  ],
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-esbocos",
+                    width: 867,
+                    height: 1155,
+                    alt: "Folha de esboços a lápis do isologo: cubos abertos em forma de C com um blob em formato de haltere saindo de dentro, e o nome COGN CORE escrito à mão",
+                  },
+                  caption: "Indagação: esboços à mão a partir da letra C",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-digitalizacao",
+                    width: 1340,
+                    height: 1270,
+                    alt: "Quatro etapas da digitalização sobre grid: o C em 3D, o C com o blob, o C com as faces separadas e a versão final rotacionada, em escala de cinzas",
+                  },
+                  caption: "Digitalização: do C em 3D à versão rotacionada",
+                },
+              ],
+            },
+            {
+              id: "logo",
+              title: "Logo e variações",
+              blocks: [
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-construcao",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Construção do logo em contorno sobre grid, com as linhas diagonais que alinham o isologo e o wordmark COGN CORE em duas linhas",
+                  },
+                  caption: "Construção do logo",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-variacoes",
+                    width: 1920,
+                    height: 1080,
+                    alt: "As quatro versões da marca em preto: logo principal, isologo, wordmark horizontal e wordmark stacked",
+                  },
+                  caption: "Logo principal, isologo, wordmark horizontal e wordmark stacked",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-variacoes-cores",
+                    width: 1920,
+                    height: 1080,
+                    alt: "As quatro versões da marca sobre fundo branco, preto, azul e verde-água",
+                  },
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-fundos",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Logo sobre fundos: degradês azul, ciano e verde nas versões basic e shadder, cor sólida azul, monocromático preto e fundo claro",
+                  },
+                  caption: "Logo sobre fundos",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-icones-app",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Isologo como ícone de app em quatro versões: degradê azul, fundo verde-água claro, fundo preto e fundo branco",
+                  },
+                  caption: "Isologo como ícone de app",
+                },
+              ],
+            },
+            {
+              id: "uso",
+              title: "Regras de uso",
+              blocks: [
+                { kind: "heading", text: "Área de arejamento" },
+                {
+                  kind: "text",
+                  text: "Para garantir a legibilidade e a integridade da marca, deve-se manter uma área de espaçamento ao seu redor. Nenhum elemento gráfico deve invadir esse espaço, que é medido em relação ao espaço ocupado por um elemento do logo.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-arejamento",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Isologo e logo principal com a área de arejamento marcada nos quatro cantos pelo blob do próprio logo",
+                  },
+                },
+                { kind: "heading", text: "Usos incorretos" },
+                {
+                  kind: "text",
+                  text: "A orientação, a cor e a composição devem permanecer como indicado no manual. Os erros mais comuns:",
+                },
+                {
+                  kind: "list",
+                  items: [
+                    { text: "Não contornar o logo" },
+                    { text: "Não rotacionar o logo" },
+                    { text: "Não alterar cor nem opacidade" },
+                    { text: "Não alterar a tipografia do logo" },
+                    { text: "Não adicionar efeitos" },
+                    { text: "Não alterar a disposição" },
+                    { text: "Não combinar os logos" },
+                    { text: "Não usar o isologo como letra" },
+                    { text: "Não aplicar o logo sem contraste" },
+                  ],
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-usos-incorretos",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Nove exemplos de uso incorreto do logo, como contornado, rotacionado, com outra cor, com outra tipografia, com efeitos e sem contraste",
+                  },
+                },
+                { kind: "heading", text: "Equilíbrio de logos" },
+                {
+                  kind: "text",
+                  text: "Use a marca adequada ao contexto. Combine logotipos com logotipos e ícones com ícones. Certifique-se de que as marcas tenham tamanhos uniformes e bastante espaço livre ao redor.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-equilibrio",
+                    width: 1920,
+                    height: 1080,
+                    alt: "O isologo da CognCore ao lado de ícones de outras marcas e o logo completo ao lado de outros logotipos, todos com tamanhos equilibrados",
+                  },
+                },
+              ],
+            },
+            {
+              id: "tipografia",
+              title: "Tipografia",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "Unbounded é a tipografia dos títulos, por sua presença característica e por fazer parte do logo da CognCore. Onest é a família usada nos textos mais densos, como descrições, definições, parágrafos e botões.",
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-tipografia-specimen",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Wordmark COGN CORE em contorno branco sobre fundo preto, ao lado dos alfabetos das fontes Unbounded e Onest",
+                  },
+                },
+                {
+                  kind: "image",
+                  image: {
+                    src: "/casos/cogncore/cogncore-tipografia",
+                    width: 1920,
+                    height: 1080,
+                    alt: "Fichas das famílias Unbounded e Onest nos pesos Light, Regular, Medium e Bold",
+                  },
+                },
+                {
+                  kind: "text",
+                  text: "Para uma hierarquia clara, os subtítulos não devem passar de 60% da altura do título principal. Rótulos e textos de corpo seguem a mesma relação de altura.",
+                },
+              ],
+            },
+            {
+              id: "cores",
+              title: "Cores",
+              blocks: [
+                {
+                  kind: "table",
+                  columns: ["Cor", "Hex"],
+                  rows: [
+                    ["Bright teal", "#27F9CF"],
+                    ["Royal Blue", "#4549FF"],
+                    ["Onyx", "#121212"],
+                    ["Pure white", "#FFFFFF"],
+                    ["Hint of green", "#E7FFDB"],
+                    ["Frosted mint", "#E0FFFD"],
+                  ],
+                },
+              ],
+            },
+            {
+              id: "iconografia",
+              title: "Iconografia",
+              blocks: [
+                {
+                  kind: "text",
+                  text: "A iconografia é essencial na interface. O desenho e as formas devem ser simples e intuitivos. Para isso, recomenda-se usar uma família iconográfica open source, como Phosphor Icons ou Huge Icons.",
+                },
+              ],
+            },
+          ],
+        },
+      },
       responsive: {
         company: "Nuvia",
         years: "2026",
