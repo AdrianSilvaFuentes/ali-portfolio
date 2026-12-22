@@ -449,8 +449,8 @@ export const pt = {
           ],
           cover: {
             src: "/casos/cogncore/cogncore-capa",
-            width: 1920,
-            height: 1080,
+            width: 1168,
+            height: 420,
             alt: "Logo da CognCore em branco sobre um degradê de verde-água a azul-marinho, com textura granulada e linhas diagonais",
           },
           sections: [

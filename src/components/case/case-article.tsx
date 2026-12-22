@@ -28,6 +28,7 @@ export function CaseArticle({
 }) {
   const item = t.work.cases[caseKey];
   const labels = t.work.caseStudy;
+  const wideCover = article.cover.width / article.cover.height >= 2;
 
   return (
     <>
@@ -58,9 +59,13 @@ export function CaseArticle({
             image={article.cover}
             label={labels.image}
             reserved={t.home.reserved}
-            sizes="(min-width: 1024px) 768px, 100vw"
+            // Capa larga (como as 1168 × 420 dos outros casos) ocupa a largura toda; as mais
+            // altas ficam mais estreitas, para não tomar a tela.
+            sizes={
+              wideCover ? "(min-width: 1280px) 1168px, 100vw" : "(min-width: 1024px) 768px, 100vw"
+            }
             preload
-            className="max-w-3xl"
+            className={wideCover ? undefined : "max-w-3xl"}
           />
         </Container>
       </section>
