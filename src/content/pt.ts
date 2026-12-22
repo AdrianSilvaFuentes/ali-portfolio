@@ -666,52 +666,6 @@ export const pt = {
               ],
             },
             {
-              id: "trade-offs",
-              title: "Trade-offs e pontos em aberto",
-              blocks: [
-                {
-                  kind: "text",
-                  text: "Cada ganho de espaço teve um custo, e deixei registrado o que ainda pede ajuste.",
-                },
-                {
-                  kind: "table",
-                  stack: true,
-                  columns: ["Módulo", "Trade-off", "Próximo passo"],
-                  rows: [
-                    [
-                      "Painéis",
-                      "O rótulo “atendimentos” fica truncado nos cards que têm badge de variação",
-                      "Badge numa linha própria ou rótulo abreviado",
-                    ],
-                    [
-                      "Painéis",
-                      "O quinto KPI fica sozinho na última linha da grade",
-                      "Card em largura total ou um sexto indicador",
-                    ],
-                    [
-                      "Conversas",
-                      "O header ficou 23 px mais alto",
-                      "Aceito: é o preço do acesso ao menu da plataforma",
-                    ],
-                    [
-                      "Conversas",
-                      "O alerta flutuante cobre parte da primeira mensagem",
-                      "Empurrar a conversa enquanto o alerta estiver aberto",
-                    ],
-                    [
-                      "Conversas",
-                      "O botão de ajuda cobre a borda do segundo template",
-                      "Subir ou ocultar o botão com o bottom sheet aberto",
-                    ],
-                  ],
-                },
-                {
-                  kind: "text",
-                  text: "Nos Painéis, um carrossel de KPIs também liberaria espaço, mas esconderia indicadores atrás de um gesto horizontal: o mesmo problema que tirei de Conversas. Por isso a grade, que mostra todos os números de uma vez.",
-                },
-              ],
-            },
-            {
               id: "resultados",
               title: "Resultados",
               blocks: [

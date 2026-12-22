@@ -518,52 +518,6 @@ export const es: Dictionary = {
               ],
             },
             {
-              id: "trade-offs",
-              title: "Trade-offs y puntos abiertos",
-              blocks: [
-                {
-                  kind: "text",
-                  text: "Cada ganancia de espacio tuvo un costo, y dejé registrado lo que todavía necesita ajuste.",
-                },
-                {
-                  kind: "table",
-                  stack: true,
-                  columns: ["Módulo", "Trade-off", "Próximo paso"],
-                  rows: [
-                    [
-                      "Paneles",
-                      "La etiqueta “atendimentos” queda truncada en las tarjetas que tienen badge de variación",
-                      "Badge en una línea propia o etiqueta abreviada",
-                    ],
-                    [
-                      "Paneles",
-                      "El quinto KPI queda solo en la última línea de la cuadrícula",
-                      "Tarjeta de ancho completo o un sexto indicador",
-                    ],
-                    [
-                      "Conversaciones",
-                      "El header quedó 23 px más alto",
-                      "Aceptado: es el precio del acceso al menú de la plataforma",
-                    ],
-                    [
-                      "Conversaciones",
-                      "La alerta flotante cubre parte del primer mensaje",
-                      "Empujar la conversación mientras la alerta esté abierta",
-                    ],
-                    [
-                      "Conversaciones",
-                      "El botón de ayuda cubre el borde de la segunda plantilla",
-                      "Subir u ocultar el botón con el bottom sheet abierto",
-                    ],
-                  ],
-                },
-                {
-                  kind: "text",
-                  text: "En Paneles, un carrusel de KPIs también liberaría espacio, pero escondería indicadores detrás de un gesto horizontal: el mismo problema que saqué de Conversaciones. Por eso la cuadrícula, que muestra todos los números a la vez.",
-                },
-              ],
-            },
-            {
               id: "resultados",
               title: "Resultados",
               blocks: [

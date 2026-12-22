@@ -513,52 +513,6 @@ export const en: Dictionary = {
               ],
             },
             {
-              id: "trade-offs",
-              title: "Trade-offs and open points",
-              blocks: [
-                {
-                  kind: "text",
-                  text: "Every space gain had a cost, and I documented what still needs adjusting.",
-                },
-                {
-                  kind: "table",
-                  stack: true,
-                  columns: ["Module", "Trade-off", "Next step"],
-                  rows: [
-                    [
-                      "Dashboards",
-                      "The “atendimentos” label gets truncated on cards that have a change badge",
-                      "Badge on its own row or an abbreviated label",
-                    ],
-                    [
-                      "Dashboards",
-                      "The fifth KPI sits alone on the grid's last row",
-                      "Full-width card or a sixth indicator",
-                    ],
-                    [
-                      "Conversations",
-                      "The header got 23 px taller",
-                      "Accepted: it's the price of access to the platform menu",
-                    ],
-                    [
-                      "Conversations",
-                      "The floating alert covers part of the first message",
-                      "Push the conversation down while the alert is open",
-                    ],
-                    [
-                      "Conversations",
-                      "The help button covers the edge of the second template",
-                      "Move up or hide the button while the bottom sheet is open",
-                    ],
-                  ],
-                },
-                {
-                  kind: "text",
-                  text: "On Dashboards, a KPI carousel would also free up space, but it would hide indicators behind a horizontal gesture: the same problem I removed from Conversations. Hence the grid, which shows every number at once.",
-                },
-              ],
-            },
-            {
               id: "resultados",
               title: "Results",
               blocks: [
