@@ -287,11 +287,6 @@ export const en: Dictionary = {
           facts: [
             { label: "Role", value: "Brand Designer" },
             { label: "Year", value: "2026" },
-            {
-              label: "Audience",
-              value:
-                "Residency coordinators · Ministry of Health consultants · Managers of the CNRM system",
-            },
           ],
           cover: {
             src: "/casos/cogncore/cogncore-capa",
@@ -304,15 +299,25 @@ export const en: Dictionary = {
               id: "ponto-de-partida",
               title: "The starting point",
               blocks: [
-                { kind: "heading", text: "About the client" },
                 {
-                  kind: "text",
-                  text: "An anesthesiologist and medical residency coordinator. On the front line of medical education, he identified the gap between subjective assessment and proven competence. He founded CognCore Medical to solve that problem.",
-                },
-                { kind: "heading", text: "The brand challenge" },
-                {
-                  kind: "text",
-                  text: "CognCore already exists as a registered brand. The goal is to evolve the visual identity to reflect its mission: turning competency matrices into auditable data.",
+                  kind: "cards",
+                  cards: [
+                    {
+                      label: "About the client",
+                      title:
+                        "An anesthesiologist and medical residency coordinator. On the front line of medical education, he identified the gap between subjective assessment and proven competence. He founded CognCore Medical to solve that problem.",
+                    },
+                    {
+                      label: "The brand challenge",
+                      title:
+                        "CognCore already exists as a registered brand. The goal is to evolve the visual identity to reflect its mission: turning competency matrices into auditable data.",
+                    },
+                    {
+                      label: "Audience",
+                      title:
+                        "Residency coordinators · Ministry of Health consultants · Managers of the CNRM system",
+                    },
+                  ],
                 },
                 { kind: "heading", text: "Visual guidelines" },
                 {

@@ -5,7 +5,7 @@ import type { CaseArticleBlock, CaseArticleContent } from "@/content/pt";
 import { type CaseKey, type Locale, pagePath } from "@/i18n/config";
 import { Container } from "../container";
 import { Eyebrow, textLinkClass } from "../home/section";
-import { Meta, Section, TagList } from "./case-full";
+import { CardGrid, Meta, Section, TagList } from "./case-full";
 import { CaseImage } from "./case-image";
 import { NextCase } from "./case-study";
 import { CaseVideo } from "./case-video";
@@ -115,6 +115,8 @@ function Block({
       return <p className="max-w-2xl text-body-lg">{block.text}</p>;
     case "heading":
       return <h3 className="text-title-sm">{block.text}</h3>;
+    case "cards":
+      return <CardGrid cards={block.cards} />;
     case "list": {
       const List = block.ordered ? "ol" : "ul";
       return (

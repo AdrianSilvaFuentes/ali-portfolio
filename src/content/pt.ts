@@ -72,7 +72,9 @@ export type CaseArticleBlock =
   | { kind: "table"; columns: string[]; rows: string[][]; stack?: boolean }
   | { kind: "metrics"; label: string; items: { value: string; label: string }[] }
   | { kind: "video"; video: CaseVideo }
-  | { kind: "image"; image: CaseImage; caption?: string };
+  | { kind: "image"; image: CaseImage; caption?: string }
+  /** Caixinhas lado a lado (rótulo + texto), como os objetivos do case da Wiipo. */
+  | { kind: "cards"; cards: { label: string; title: string }[] };
 
 /**
  * O caso em formato de artigo: as seções seguem a ordem do texto original, em vez do molde
@@ -441,11 +443,6 @@ export const pt = {
           facts: [
             { label: "Papel", value: "Brand Designer" },
             { label: "Ano", value: "2026" },
-            {
-              label: "Público-alvo",
-              value:
-                "Coordenadores de residência · Consultores do Ministério da Saúde · Gestores do sistema CNRM",
-            },
           ],
           cover: {
             src: "/casos/cogncore/cogncore-capa",
@@ -458,15 +455,25 @@ export const pt = {
               id: "ponto-de-partida",
               title: "O ponto de partida",
               blocks: [
-                { kind: "heading", text: "Sobre o cliente" },
                 {
-                  kind: "text",
-                  text: "Anestesiologista e coordenador de residência médica. Na linha de frente do ensino médico, identificou a lacuna entre avaliação subjetiva e competência comprovada. Fundou a CognCore Medical para resolver esse problema.",
-                },
-                { kind: "heading", text: "O desafio da marca" },
-                {
-                  kind: "text",
-                  text: "A CognCore já existe como marca registrada. O objetivo é evoluir a identidade visual para refletir a missão: transformar matrizes de competência em dados auditáveis.",
+                  kind: "cards",
+                  cards: [
+                    {
+                      label: "Sobre o cliente",
+                      title:
+                        "Anestesiologista e coordenador de residência médica. Na linha de frente do ensino médico, identificou a lacuna entre avaliação subjetiva e competência comprovada. Fundou a CognCore Medical para resolver esse problema.",
+                    },
+                    {
+                      label: "O desafio da marca",
+                      title:
+                        "A CognCore já existe como marca registrada. O objetivo é evoluir a identidade visual para refletir a missão: transformar matrizes de competência em dados auditáveis.",
+                    },
+                    {
+                      label: "Público-alvo",
+                      title:
+                        "Coordenadores de residência · Consultores do Ministério da Saúde · Gestores do sistema CNRM",
+                    },
+                  ],
                 },
                 { kind: "heading", text: "Diretrizes visuais" },
                 {

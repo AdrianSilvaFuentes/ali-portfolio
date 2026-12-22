@@ -289,11 +289,6 @@ export const es: Dictionary = {
           facts: [
             { label: "Rol", value: "Brand Designer" },
             { label: "Año", value: "2026" },
-            {
-              label: "Público objetivo",
-              value:
-                "Coordinadores de residencia · Consultores del Ministerio de Salud · Gestores del sistema CNRM",
-            },
           ],
           cover: {
             src: "/casos/cogncore/cogncore-capa",
@@ -306,15 +301,25 @@ export const es: Dictionary = {
               id: "ponto-de-partida",
               title: "El punto de partida",
               blocks: [
-                { kind: "heading", text: "Sobre el cliente" },
                 {
-                  kind: "text",
-                  text: "Anestesiólogo y coordinador de residencia médica. En la primera línea de la enseñanza médica, identificó la brecha entre la evaluación subjetiva y la competencia comprobada. Fundó CognCore Medical para resolver ese problema.",
-                },
-                { kind: "heading", text: "El desafío de la marca" },
-                {
-                  kind: "text",
-                  text: "CognCore ya existe como marca registrada. El objetivo es evolucionar la identidad visual para reflejar su misión: transformar matrices de competencia en datos auditables.",
+                  kind: "cards",
+                  cards: [
+                    {
+                      label: "Sobre el cliente",
+                      title:
+                        "Anestesiólogo y coordinador de residencia médica. En la primera línea de la enseñanza médica, identificó la brecha entre la evaluación subjetiva y la competencia comprobada. Fundó CognCore Medical para resolver ese problema.",
+                    },
+                    {
+                      label: "El desafío de la marca",
+                      title:
+                        "CognCore ya existe como marca registrada. El objetivo es evolucionar la identidad visual para reflejar su misión: transformar matrices de competencia en datos auditables.",
+                    },
+                    {
+                      label: "Público objetivo",
+                      title:
+                        "Coordinadores de residencia · Consultores del Ministerio de Salud · Gestores del sistema CNRM",
+                    },
+                  ],
                 },
                 { kind: "heading", text: "Directrices visuales" },
                 {

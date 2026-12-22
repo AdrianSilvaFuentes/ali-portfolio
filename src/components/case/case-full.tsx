@@ -272,7 +272,7 @@ function CardText({ card, className }: { card: Card; className?: string }) {
   );
 }
 
-function CardGrid({ cards }: { cards: Card[] }) {
+export function CardGrid({ cards }: { cards: Card[] }) {
   // Com 4 cards, duas colunas (2 × 2); com 3, três colunas.
   return (
     <ul className={`grid gap-4 ${cards.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
