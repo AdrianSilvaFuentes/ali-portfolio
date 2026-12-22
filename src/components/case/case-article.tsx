@@ -81,6 +81,7 @@ export function CaseArticle({
               block={block}
               labelledBy={section.id}
               videoLabels={labels.video}
+              imageLabels={{ label: labels.image, reserved: t.home.reserved }}
             />
           ))}
         </Section>
@@ -95,11 +96,14 @@ function Block({
   block,
   labelledBy,
   videoLabels,
+  imageLabels,
 }: {
   block: CaseArticleBlock;
   /** O id do título da seção, que dá nome às tabelas. */
   labelledBy: string;
   videoLabels: { play: string; pause: string };
+  /** "Imagem" e "Espaço reservado", para quando o arquivo ainda não existir. */
+  imageLabels: { label: string; reserved: string };
 }) {
   switch (block.kind) {
     case "text":
@@ -142,6 +146,23 @@ function Block({
       return <CaseVideo video={block.video} labels={videoLabels} />;
     case "table":
       return <Table block={block} labelledBy={labelledBy} />;
+    case "image":
+      return (
+        // Imagem vertical (ex.: folha de esboços) fica mais estreita, para não ocupar a tela toda.
+        <figure
+          className={`flex flex-col gap-2 ${block.image.height > block.image.width ? "max-w-md" : "max-w-3xl"}`}
+        >
+          <CaseImage
+            image={block.image}
+            label={imageLabels.label}
+            reserved={imageLabels.reserved}
+            sizes="(min-width: 1024px) 768px, 100vw"
+          />
+          {block.caption && (
+            <figcaption className="text-body-sm text-subtle">{block.caption}</figcaption>
+          )}
+        </figure>
+      );
   }
 }
 

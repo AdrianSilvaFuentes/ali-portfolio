@@ -39,6 +39,11 @@ export const cases = {
     en: "nuvia-responsiveness",
     es: "responsividad-nuvia",
   },
+  cogncore: {
+    pt: "cogncore-identidade-visual",
+    en: "cogncore-visual-identity",
+    es: "cogncore-identidad-visual",
+  },
   wiipo: {
     pt: "wiipo-registro-de-ponto",
     en: "wiipo-time-clock",
